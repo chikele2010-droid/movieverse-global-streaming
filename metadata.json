@@ -1,0 +1,6 @@
+{
+  "name": "MovieVerse",
+  "description": "Mobile-first dark gold streaming discovery hub for Nollywood, Hollywood, Bollywood, K-Drama, UK, Animation, Worldwide movies and Series.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
