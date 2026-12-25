@@ -14,8 +14,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="MovieVerse - Every story, one verse" />
   <meta name="twitter:description" content="Discover trending movies, trailers, Top 10 hits, and series across 12 languages. Watch online only." />
-  <!-- Google AdSense placeholder — replace with your AdSense script tag -->
-  <!-- [PASTE ADSENSE CODE HERE] -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8655884798353371"
+     crossorigin="anonymous"></script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308080A'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23D4AF37' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%23D4AF37'%3EMV%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2065,8 +2065,8 @@
     <!-- GOOGLE ADSENSE BANNER PLACEHOLDER -->
     <div class="container" style="padding-block:10px;">
       <div class="ad-slot" aria-label="Advertisement">
-        <strong>ADVERTISEMENT — GOOGLE ADSENSE BANNER</strong>
-        <span>Replace with your AdSense unit code: [PASTE ADSENSE CODE HERE]</span>
+        <strong>ADVERTISEMENT</strong>
+        <span>AdSense publisher connected (ca-pub-8655884798353371). Auto ads display automatically once approved.</span>
       </div>
     </div>
 
@@ -2233,6 +2233,7 @@
             <button type="button" data-legal="about">About Us</button>
             <button type="button" data-legal="contact">Contact Us</button>
             <button type="button" data-legal="privacy">Privacy Policy</button>
+            <button type="button" data-legal="disclaimer">Disclaimer</button>
           </div>
         </div>
         <div>
@@ -4315,7 +4316,11 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
       },
       privacy: {
         title: "Privacy Policy",
-        html: `<p>MovieVerse respects your privacy. No login is required to browse movies.</p><p style="margin-top:10px;">Your My List, Continue Watching, language preference, custom profile avatar/name, comments, votes, and referral counter are stored locally in your browser using <strong>localStorage</strong> and are not sold to third parties.</p><p style="margin-top:10px;">You must be 18 years or older to subscribe to Premium. Movie metadata and artwork are provided by TMDB. Video playback uses YouTube embeds and external search links.</p>`
+        html: `<p>MovieVerse respects your privacy. No login is required to browse movies.</p><p style="margin-top:10px;">Your My List, Continue Watching, language preference, custom profile avatar/name, comments, votes, and referral counter are stored locally in your browser using <strong>localStorage</strong> and are not sold to third parties.</p><p style="margin-top:10px;"><strong>Cookies &amp; Google AdSense:</strong> We use third-party advertising services including <strong>Google AdSense</strong>, which uses cookies (including the DoubleClick cookie) and similar technologies to serve ads based on your prior visits to MovieVerse and other websites. You may opt out of personalized advertising by visiting Google's Ads Settings (<a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);">adssettings.google.com</a>) or manage cookies in your browser settings.</p><p style="margin-top:10px;">You must be 18 years or older to subscribe to Premium. Movie metadata and artwork are provided by TMDB. Video playback uses YouTube embeds and external search links.</p>`
+      },
+      disclaimer: {
+        title: "Disclaimer",
+        html: `<p><strong>Watch Online Only — No Downloads.</strong> MovieVerse does not host, store, or upload copyrighted movie files on its servers.</p><p style="margin-top:10px;">All video playback embeds official YouTube trailers, legally available public releases, or direct YouTube search links. Movie data, ratings, cast, and images are provided by TMDB.</p><p style="margin-top:10px;">If you are a copyright owner and have a concern regarding any linked content, please email <a href="mailto:${SUPPORT_EMAIL}" style="color:var(--gold-bright);">${SUPPORT_EMAIL}</a> or message +2348124642213 on WhatsApp.</p>`
       }
     };
     const openLegal = (key) => {
