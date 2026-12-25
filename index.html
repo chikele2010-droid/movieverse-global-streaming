@@ -10,7 +10,7 @@
   <meta property="og:title" content="MovieVerse - Every story, one verse" />
   <meta property="og:description" content="Fast, low-data movie discovery for Nollywood, Hollywood, Bollywood, K-Drama, UK, Animation, Worldwide movies and Series." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="[PUT YOUR VERCEL LINK HERE]" />
+  <meta property="og:url" content="https://movieverse-global-streaming-19sk-alpha.vercel.app" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="MovieVerse - Every story, one verse" />
   <meta name="twitter:description" content="Discover trending movies, trailers, Top 10 hits, and series across 12 languages. Watch online only." />
@@ -2380,7 +2380,7 @@ const TMDB_API_KEY = "e4156509c960a720c2a07d495eeadb26";
 // =====================================
 
 // PUT YOUR VERCEL LINK HERE
-const SITE_LINK = "[PUT YOUR VERCEL LINK HERE]";
+const SITE_LINK = "https://movieverse-global-streaming-19sk-alpha.vercel.app";
 
 // PUT YOUR FLUTTERWAVE LINK HERE
 const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
@@ -3466,13 +3466,18 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
       window.open(url, "_blank", "noopener,noreferrer");
     };
 
+    const shareOnWhatsApp = (message) => {
+      const url = `https://wa.me/?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    };
+
     const shareMovie = (movie) => {
       const link = getShareUrl();
-      const text = `Check out "${movie.title}" (${movie.year}) on MovieVerse — Watch trailers & discover movies fast! ${link}`;
-      if (navigator.share && !isPlaceholderUrl(SITE_LINK)) {
-        navigator.share({ title: movie.title, text, url: link }).catch(() => openWhatsApp(text));
+      const text = `Watch this on MovieVerse - ${movie.title} (${movie.year}) - ${link}`;
+      if (navigator.share) {
+        navigator.share({ title: movie.title, text, url: link }).catch(() => shareOnWhatsApp(text));
       } else {
-        openWhatsApp(text);
+        shareOnWhatsApp(text);
       }
     };
 
@@ -4190,13 +4195,13 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
     });
 
     const shareMessage = () => `Watch trailers & discover Nollywood, Hollywood, Bollywood, K-Drama & Series super fast on MovieVerse: ${getShareUrl()}`;
-    document.getElementById("shareWaBtn").addEventListener("click", () => openWhatsApp(shareMessage()));
+    document.getElementById("shareWaBtn").addEventListener("click", () => shareOnWhatsApp(shareMessage()));
     document.getElementById("inviteFriendsBtn").addEventListener("click", () => {
       const msg = shareMessage();
-      if (navigator.share && !isPlaceholderUrl(SITE_LINK)) {
-        navigator.share({ title: "MovieVerse", text: msg, url: getShareUrl() }).catch(() => openWhatsApp(msg));
+      if (navigator.share) {
+        navigator.share({ title: "MovieVerse", text: msg, url: getShareUrl() }).catch(() => shareOnWhatsApp(msg));
       } else {
-        openWhatsApp(msg);
+        shareOnWhatsApp(msg);
       }
     });
     document.getElementById("copySiteBtn").addEventListener("click", () => copyText(getShareUrl()));
@@ -4267,7 +4272,7 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
       const sep = base.includes("?") ? "&" : "?";
       return `${base}${sep}ref=${encodeURIComponent(userId)}`;
     };
-    document.getElementById("referInviteBtn").addEventListener("click", () => openWhatsApp(getInviteMessage()));
+    document.getElementById("referInviteBtn").addEventListener("click", () => shareOnWhatsApp(getInviteMessage()));
     document.getElementById("referCopyBtn").addEventListener("click", () => copyText(getReferralUrl()));
     document.getElementById("copyUserIdBtn").addEventListener("click", () => copyText(userId));
     document.getElementById("refreshAccountBtn").addEventListener("click", () => {
