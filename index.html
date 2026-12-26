@@ -67,11 +67,7 @@
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: calc(var(--bottomnav-h) + env(safe-area-inset-bottom, 0px) + 12px);
-    }
-
-    @media (min-width: 960px) {
-      body { padding-bottom: 0; }
+      padding-bottom: 0;
     }
 
     button, input, select, a {
@@ -1016,8 +1012,13 @@
     .footer {
       border-top: 1px solid var(--line);
       background: #060608;
-      padding-block: 36px 28px;
+      padding-top: 36px;
+      padding-bottom: calc(var(--bottomnav-h) + env(safe-area-inset-bottom, 0px) + 52px);
       margin-top: 24px;
+    }
+
+    @media (min-width: 960px) {
+      .footer { padding-bottom: 36px; }
     }
 
     .footer-grid {
@@ -1801,12 +1802,19 @@
       gap: 14px;
       margin-top: 10px;
     }
+    .footer-links a,
     .footer-links button {
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--gold-bright);
       text-decoration: underline;
-      min-height: 36px;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--text);
     }
   </style>
 </head>
@@ -2214,10 +2222,11 @@
           <h4>MovieVerse - Every story, one verse</h4>
           <p data-i18n="footerAboutText">MovieVerse is a fast, lightweight global movie discovery platform built for mobile phones and low-data networks across Nigeria and worldwide.</p>
           <div class="footer-links">
-            <button type="button" data-legal="about">About Us</button>
-            <button type="button" data-legal="contact">Contact Us</button>
-            <button type="button" data-legal="privacy">Privacy Policy</button>
-            <button type="button" data-legal="disclaimer">Disclaimer</button>
+            <a href="/about">About Us</a>
+            <a href="/contact">Contact Us</a>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/terms">Terms of Service</a>
+            <a href="/disclaimer">Disclaimer</a>
           </div>
         </div>
         <div>
@@ -2339,19 +2348,6 @@
         <a href="[PASTE YOUR FLUTTERWAVE LINK HERE]" id="popupFlutterwaveBtn" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-block" style="margin-bottom:10px;">Pay Now With Flutterwave</a>
         <button type="button" class="btn btn-wa btn-block" id="popupWaBtn">Send Payment Screenshot on WhatsApp</button>
       </div>
-    </div>
-  </div>
-
-  <!-- LEGAL / ABOUT / CONTACT / PRIVACY MODAL -->
-  <div class="modal-backdrop" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
-    <div class="modal-panel narrow">
-      <div class="modal-topbar">
-        <div class="modal-topbar-title" id="legalModalTitle">About Us</div>
-        <button type="button" class="modal-close" id="closeLegalModal" aria-label="Close">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <div class="modal-body" id="legalModalBody" style="font-size:0.94rem;line-height:1.65;color:rgba(245,242,235,0.9);"></div>
     </div>
   </div>
 
@@ -4288,45 +4284,6 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
     document.getElementById("popupFlutterwaveBtn").addEventListener("click", handleFlutterwaveClick);
     document.getElementById("popupWaBtn").addEventListener("click", triggerWhatsAppActivation);
 
-    // Legal pages modal (About Us, Contact Us, Privacy Policy)
-    const LEGAL_PAGES = {
-      about: {
-        title: "About Us — MovieVerse",
-        html: `<p><strong>MovieVerse - Every story, one verse.</strong></p><p style="margin-top:10px;">MovieVerse is a fast, mobile-first online movie discovery platform built for Nollywood, Hollywood, Bollywood, K-Drama, UK, Animation, Worldwide cinema and Series. We optimize every screen for low data and cheap Android phones so anyone can discover movies smoothly.</p><p style="margin-top:10px;">Watch Online Only — No Downloads. We embed official YouTube trailers, legally available public releases, and direct YouTube search links.</p>`
-      },
-      contact: {
-        title: "Contact / Support",
-        html: `<p>Need help or want to activate Premium? Reach our support team anytime:</p><p style="margin-top:12px;"><strong>Email:</strong> <a href="mailto:${SUPPORT_EMAIL}" style="color:var(--gold-bright);">${SUPPORT_EMAIL}</a></p><p style="margin-top:6px;"><strong>WhatsApp:</strong> +2348124642213</p><p style="margin-top:6px;"><strong>Your User ID:</strong> <span class="userid-code">${esc(userId)}</span></p><p style="margin-top:12px;color:var(--muted);">If payment fails or Premium does not activate, send your payment receipt, phone number used for payment, and your User ID.</p>`
-      },
-      privacy: {
-        title: "Privacy Policy",
-        html: `<p>MovieVerse respects your privacy. No login is required to browse movies.</p><p style="margin-top:10px;">Your My List, Continue Watching, language preference, custom profile avatar/name, comments, votes, and referral counter are stored locally in your browser using <strong>localStorage</strong> and are not sold to third parties.</p><p style="margin-top:10px;"><strong>Cookies &amp; Google AdSense:</strong> We use third-party advertising services including <strong>Google AdSense</strong>, which uses cookies (including the DoubleClick cookie) and similar technologies to serve ads based on your prior visits to MovieVerse and other websites. You may opt out of personalized advertising by visiting Google's Ads Settings (<a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);">adssettings.google.com</a>) or manage cookies in your browser settings.</p><p style="margin-top:10px;">You must be 18 years or older to subscribe to Premium. Movie metadata and artwork are provided by TMDB. Video playback uses YouTube embeds and external search links.</p>`
-      },
-      disclaimer: {
-        title: "Disclaimer",
-        html: `<p><strong>Watch Online Only — No Downloads.</strong> MovieVerse does not host, store, or upload copyrighted movie files on its servers.</p><p style="margin-top:10px;">All video playback embeds official YouTube trailers, legally available public releases, or direct YouTube search links. Movie data, ratings, cast, and images are provided by TMDB.</p><p style="margin-top:10px;">If you are a copyright owner and have a concern regarding any linked content, please email <a href="mailto:${SUPPORT_EMAIL}" style="color:var(--gold-bright);">${SUPPORT_EMAIL}</a> or message +2348124642213 on WhatsApp.</p>`
-      }
-    };
-    const openLegal = (key) => {
-      const page = LEGAL_PAGES[key];
-      if (!page) return;
-      document.getElementById("legalModalTitle").textContent = page.title;
-      document.getElementById("legalModalBody").innerHTML = page.html;
-      document.getElementById("legalModal").classList.add("open");
-      document.body.style.overflow = "hidden";
-    };
-    const closeLegal = () => {
-      document.getElementById("legalModal").classList.remove("open");
-      document.body.style.overflow = "";
-    };
-    document.querySelectorAll("[data-legal]").forEach((btn) => {
-      btn.addEventListener("click", () => openLegal(btn.dataset.legal));
-    });
-    document.getElementById("closeLegalModal").addEventListener("click", closeLegal);
-    document.getElementById("legalModal").addEventListener("click", (e) => {
-      if (e.target.id === "legalModal") closeLegal();
-    });
-
     // Free Weekend live countdown timer (counts down to end of current 48h window)
     const timerEl = document.getElementById("weekendTimer");
     const weekendEnd = store.get("mv_weekend_end", 0) > Date.now()
@@ -4364,7 +4321,6 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         closeMovieModal();
         closeProfileModal();
         closePremiumPopup();
-        closeLegal();
       }
     });
 

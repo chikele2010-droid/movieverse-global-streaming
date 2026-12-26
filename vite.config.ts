@@ -9,6 +9,33 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'serve-static-legal-pages',
+        configureServer(server) {
+          const legalRoutes = new Set(['/about', '/contact', '/privacy', '/terms', '/disclaimer']);
+          server.middlewares.use((req, _res, next) => {
+            const rawUrl = req.url || '';
+            const [pathname, search] = rawUrl.split('?');
+            const normalized = pathname.replace(/\/+$/, '') || '/';
+            if (legalRoutes.has(normalized)) {
+              req.url = `${normalized}/index.html${search ? `?${search}` : ''}`;
+            }
+            next();
+          });
+        },
+        configurePreviewServer(server) {
+          const legalRoutes = new Set(['/about', '/contact', '/privacy', '/terms', '/disclaimer']);
+          server.middlewares.use((req, _res, next) => {
+            const rawUrl = req.url || '';
+            const [pathname, search] = rawUrl.split('?');
+            const normalized = pathname.replace(/\/+$/, '') || '/';
+            if (legalRoutes.has(normalized)) {
+              req.url = `${normalized}/index.html${search ? `?${search}` : ''}`;
+            }
+            next();
+          });
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
