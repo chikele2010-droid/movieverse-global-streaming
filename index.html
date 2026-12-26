@@ -194,6 +194,24 @@
       flex-shrink: 0;
     }
 
+    .mobile-blog-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .mobile-blog-link:hover { color: var(--text); }
+
+    @media (min-width: 960px) {
+      .mobile-blog-link { display: none; }
+    }
+
     .lang-wrap {
       position: relative;
       display: inline-flex;
@@ -1832,9 +1850,11 @@
         <button type="button" data-nav="categories" data-i18n="navCategories">Categories</button>
         <button type="button" data-nav="mylist" data-i18n="navMyList">My List</button>
         <button type="button" data-nav="premium" data-i18n="navPremium">Premium</button>
+        <a href="/blog">Blog</a>
       </nav>
 
       <div class="topbar-actions">
+        <a href="/blog" class="mobile-blog-link">Blog</a>
         <div class="lang-wrap">
           <label for="langSelect" class="sr-only" data-i18n="langLabel">Language</label>
           <select id="langSelect" class="lang-select" aria-label="Language Selector">
@@ -2222,6 +2242,7 @@
           <h4>MovieVerse - Every story, one verse</h4>
           <p data-i18n="footerAboutText">MovieVerse is a fast, lightweight global movie discovery platform built for mobile phones and low-data networks across Nigeria and worldwide.</p>
           <div class="footer-links">
+            <a href="/blog">Blog</a>
             <a href="/about">About Us</a>
             <a href="/contact">Contact Us</a>
             <a href="/privacy">Privacy Policy</a>

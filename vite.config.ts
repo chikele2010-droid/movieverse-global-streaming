@@ -12,24 +12,48 @@ export default defineConfig(() => {
       {
         name: 'serve-static-legal-pages',
         configureServer(server) {
-          const legalRoutes = new Set(['/about', '/contact', '/privacy', '/terms', '/disclaimer']);
+          const staticRoutes = new Set([
+            '/about',
+            '/contact',
+            '/privacy',
+            '/terms',
+            '/disclaimer',
+            '/blog',
+            '/blog/top-action-movies-2026',
+            '/blog/best-family-movies-weekend',
+            '/blog/how-to-choose-movie-to-watch',
+            '/blog/best-nollywood-movies-beginners',
+            '/blog/movie-trailers-vs-full-movies',
+          ]);
           server.middlewares.use((req, _res, next) => {
             const rawUrl = req.url || '';
             const [pathname, search] = rawUrl.split('?');
             const normalized = pathname.replace(/\/+$/, '') || '/';
-            if (legalRoutes.has(normalized)) {
+            if (staticRoutes.has(normalized)) {
               req.url = `${normalized}/index.html${search ? `?${search}` : ''}`;
             }
             next();
           });
         },
         configurePreviewServer(server) {
-          const legalRoutes = new Set(['/about', '/contact', '/privacy', '/terms', '/disclaimer']);
+          const staticRoutes = new Set([
+            '/about',
+            '/contact',
+            '/privacy',
+            '/terms',
+            '/disclaimer',
+            '/blog',
+            '/blog/top-action-movies-2026',
+            '/blog/best-family-movies-weekend',
+            '/blog/how-to-choose-movie-to-watch',
+            '/blog/best-nollywood-movies-beginners',
+            '/blog/movie-trailers-vs-full-movies',
+          ]);
           server.middlewares.use((req, _res, next) => {
             const rawUrl = req.url || '';
             const [pathname, search] = rawUrl.split('?');
             const normalized = pathname.replace(/\/+$/, '') || '/';
-            if (legalRoutes.has(normalized)) {
+            if (staticRoutes.has(normalized)) {
               req.url = `${normalized}/index.html${search ? `?${search}` : ''}`;
             }
             next();
