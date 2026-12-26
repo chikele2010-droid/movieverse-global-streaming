@@ -1480,24 +1480,27 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* ---------- Scroll-In Reveal & Poster Glow ---------- */
+    /* ---------- Sections (always visible on low-end Android) ---------- */
     .reveal {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 380ms var(--ease), transform 380ms var(--ease);
+      opacity: 1;
+      transform: none;
     }
-    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal.in { opacity: 1; transform: none; }
 
-    .movie-card:hover,
-    .movie-card:active {
-      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.14);
+    /* ---------- Low-End Android Motion Reduction ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
 
     /* Gold solid rank for Top 10 #1 */
     .top10-rank.rank-1 {
       color: var(--gold-bright);
       -webkit-text-stroke: 0;
-      text-shadow: 0 4px 18px rgba(212, 175, 55, 0.35);
     }
 
     .region-tabs {
@@ -1922,9 +1925,101 @@
       border: 1px solid var(--gold-border);
     }
     .btn-email:hover { background: rgba(212, 175, 55, 0.18); }
+
+    /* ---------- Initial Loading Screen & Error Fallback ---------- */
+    .app-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: #08080a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px;
+      text-align: center;
+    }
+    .app-loader.hidden { display: none; }
+    .app-loader-logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: #000;
+    }
+    .app-loader-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 36%;
+      transform: scale(1.18);
+    }
+    .app-loader-spin {
+      width: 32px;
+      height: 32px;
+      border: 3px solid rgba(212, 175, 55, 0.22);
+      border-top-color: #f0cf65;
+      border-radius: 50%;
+      animation: mvSpin 0.8s linear infinite;
+    }
+    @keyframes mvSpin { to { transform: rotate(360deg); } }
+    .app-loader-text {
+      font-size: 0.92rem;
+      color: #a8a298;
+      font-weight: 600;
+    }
+    .app-error {
+      position: fixed;
+      inset: 0;
+      z-index: 210;
+      background: #08080a;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 28px 22px;
+      text-align: center;
+    }
+    .app-error.show { display: flex; }
+    .app-error h2 {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      color: #f0cf65;
+    }
+    .app-error p {
+      max-width: 360px;
+      font-size: 0.92rem;
+      color: #a8a298;
+      line-height: 1.6;
+    }
   </style>
 </head>
 <body>
+  <!-- LOADING SCREEN (prevents blank screen while MovieVerse starts) -->
+  <div class="app-loader" id="appLoader" role="status" aria-live="polite">
+    <div class="app-loader-logo">
+      <img src="/assets/aistudio/IMG-20261218-WA6096_a6dbd3a4.jpg" alt="MovieVerse" decoding="async" />
+    </div>
+    <div class="app-loader-spin" aria-hidden="true"></div>
+    <p class="app-loader-text">Loading MovieVerse...</p>
+  </div>
+
+  <!-- ERROR FALLBACK SCREEN (shown only if app fails to initialize) -->
+  <div class="app-error" id="appErrorFallback" role="alert">
+    <div class="app-loader-logo">
+      <img src="/assets/aistudio/IMG-20261218-WA6096_a6dbd3a4.jpg" alt="MovieVerse" decoding="async" />
+    </div>
+    <h2>Something went wrong</h2>
+    <p>MovieVerse had trouble loading on this device. Tap Reload to try again — no login is required.</p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:4px;">
+      <button type="button" class="btn btn-gold" onclick="window.location.reload()">Reload</button>
+      <button type="button" class="btn btn-surface" onclick="document.getElementById('appErrorFallback').className='app-error';">Continue Browsing</button>
+    </div>
+  </div>
+
   <!-- TOP BAR -->
   <header class="topbar">
     <div class="container topbar-inner">
@@ -2492,6 +2587,29 @@
   <!-- TOAST -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- ES5-SAFE BOOT GUARD (works even on older Android WebView / Chrome) -->
+  <script>
+    window.__mvReady = false;
+    window.__mvHideLoader = function () {
+      var loader = document.getElementById("appLoader");
+      if (loader) { loader.className = "app-loader hidden"; }
+    };
+    window.__mvShowError = function () {
+      window.__mvHideLoader();
+      var box = document.getElementById("appErrorFallback");
+      if (box && !window.__mvReady) { box.className = "app-error show"; }
+    };
+    window.addEventListener("error", function () {
+      if (!window.__mvReady) { window.__mvShowError(); }
+    });
+    window.addEventListener("unhandledrejection", function () {
+      if (!window.__mvReady) { window.__mvShowError(); }
+    });
+    setTimeout(function () {
+      if (!window.__mvReady) { window.__mvShowError(); }
+    }, 7000);
+  </script>
+
   <script>
 // =====================================
 // PUT YOUR TMDB API KEY HERE - REPLACE THE TEXT INSIDE THE QUOTES
@@ -2519,16 +2637,18 @@ const SITE_LINK = "https://movieverse-global-streaming-19sk-alpha.vercel.app";
         try {
           const raw = localStorage.getItem(key);
           return raw ? JSON.parse(raw) : fallback;
-        } catch {
+        } catch (err) {
           return fallback;
         }
       },
       set(key, val) {
-        try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (err) {}
       }
     };
 
-    const esc = (s) => String(s ?? "")
+    const pad2 = (n) => (n < 10 ? "0" + n : String(n));
+
+    const esc = (s) => String(s === null || s === undefined ? "" : s)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
@@ -3056,7 +3176,7 @@ const SITE_LINK = "https://movieverse-global-streaming-19sk-alpha.vercel.app";
         if (/Seoul/.test(tz)) return "ko";
         if (/Cairo|Riyadh|Dubai|Casablanca|Algiers/.test(tz)) return "ar";
         if (/Nairobi|Dar_es_Salaam|Kampala/.test(tz)) return "sw";
-      } catch {}
+      } catch (err) {}
       return "en";
     };
 
@@ -3370,7 +3490,7 @@ const SITE_LINK = "https://movieverse-global-streaming-19sk-alpha.vercel.app";
         overview: item.overview || "Discover trailers and details for this title on MovieVerse.",
         cast: [],
         poster: item.poster_path ? `https://image.tmdb.org/t/p/w342${item.poster_path}` : "",
-        backdrop: item.backdrop_path ? `https://image.tmdb.org/t/p/w780${item.backdrop_path}` : ""
+        backdrop: item.backdrop_path ? `https://image.tmdb.org/t/p/w500${item.backdrop_path}` : ""
       };
       if (!mapped.poster) mapped.poster = makePosterUri(mapped);
       if (!mapped.backdrop) mapped.backdrop = makeBackdropUri(mapped);
@@ -3378,17 +3498,19 @@ const SITE_LINK = "https://movieverse-global-streaming-19sk-alpha.vercel.app";
     };
 
     const setLoading = (on) => {
-      document.getElementById("loadingSpinner").classList.toggle("show", on);
+      const sp = document.getElementById("loadingSpinner");
+      if (sp) sp.classList.toggle("show", on);
     };
 
     const fetchJsonSafe = async (url) => {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 7000);
+      const hasAbort = typeof AbortController === "function";
+      const ctrl = hasAbort ? new AbortController() : null;
+      const timer = setTimeout(() => { if (ctrl) ctrl.abort(); }, 7000);
       try {
-        const res = await fetch(url, { signal: ctrl.signal });
+        const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
         if (!res.ok) return null;
         return await res.json();
-      } catch {
+      } catch (err) {
         return null;
       } finally {
         clearTimeout(timer);
@@ -3554,14 +3676,14 @@ const SITE_LINK = "https://movieverse-global-streaming-19sk-alpha.vercel.app";
           showToast(t("copiedToast"));
           return;
         }
-      } catch {}
+      } catch (err) {}
       const ta = document.createElement("textarea");
       ta.value = text;
       ta.style.position = "fixed";
       ta.style.opacity = "0";
       document.body.appendChild(ta);
       ta.select();
-      try { document.execCommand("copy"); showToast(t("copiedToast")); } catch {}
+      try { document.execCommand("copy"); showToast(t("copiedToast")); } catch (err) {}
       ta.remove();
     };
 
@@ -3667,7 +3789,7 @@ const SITE_LINK = "https://movieverse-global-streaming-19sk-alpha.vercel.app";
           store.set("mv_refer_count", referralCount);
         }
       }
-    } catch {}
+    } catch (err) {}
     const isTempPremiumUnlocked = () => referralCount >= 3;
 
     let reactionsMap = store.get("mv_reactions", {});
@@ -3792,7 +3914,7 @@ const SITE_LINK = "https://movieverse-global-streaming-19sk-alpha.vercel.app";
       rail.innerHTML = clips.map((m, idx) => `
         <article class="clip-card">
           <div class="clip-visual" data-open-id="${esc(m.id)}">
-            <img src="${esc(m.poster || makePosterUri(m))}" alt="${esc(m.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${esc(makePosterUri(m))}'" />
+            <img src="${esc(m.poster || makePosterUri(m))}" alt="${esc(m.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${esc(makePosterUri(m))}'" />
             <div class="clip-overlay">
               <span class="clip-dur">0:30</span>
               <span class="clip-play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg></span>
@@ -3832,13 +3954,13 @@ const SITE_LINK = "https://movieverse-global-streaming-19sk-alpha.vercel.app";
       box.innerHTML = `
         <div class="vote-grid">
           <button type="button" class="vote-card${picked === "a" ? " voted" : ""}" data-vote-side="a" data-vote-key="${esc(key)}">
-            <img src="${esc(a.poster || makePosterUri(a))}" alt="${esc(a.title)}" loading="lazy" referrerpolicy="no-referrer" />
+            <img src="${esc(a.poster || makePosterUri(a))}" alt="${esc(a.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
             <div class="vote-title">${esc(a.title)}</div>
             <div class="vote-bar-track"><div class="vote-bar-fill" style="width:${picked ? pctA : 50}%"></div></div>
             <div class="vote-pct">${picked ? `${pctA}% (${record.a} votes)` : "Tap to Vote"}</div>
           </button>
           <button type="button" class="vote-card${picked === "b" ? " voted" : ""}" data-vote-side="b" data-vote-key="${esc(key)}">
-            <img src="${esc(b.poster || makePosterUri(b))}" alt="${esc(b.title)}" loading="lazy" referrerpolicy="no-referrer" />
+            <img src="${esc(b.poster || makePosterUri(b))}" alt="${esc(b.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
             <div class="vote-title">${esc(b.title)}</div>
             <div class="vote-bar-track"><div class="vote-bar-fill" style="width:${picked ? pctB : 50}%"></div></div>
             <div class="vote-pct">${picked ? `${pctB}% (${record.b} votes)` : "Tap to Vote"}</div>
@@ -3933,7 +4055,7 @@ const SITE_LINK = "https://movieverse-global-streaming-19sk-alpha.vercel.app";
         const stageHtml = activeVidId ? `
           <div class="player-stage" id="ytStage">
             <div class="player-facade" id="ytFacade">
-              <img class="player-facade-bg" src="${esc(m.backdrop || makeBackdropUri(m))}" alt="" referrerpolicy="no-referrer" />
+              <img class="player-facade-bg" src="${esc(m.backdrop || makeBackdropUri(m))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
               <button type="button" class="play-circle" id="ytPlayNowBtn" data-vid="${esc(activeVidId)}" aria-label="Play">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
               </button>
@@ -3942,7 +4064,7 @@ const SITE_LINK = "https://movieverse-global-streaming-19sk-alpha.vercel.app";
           </div>` : `
           <div class="player-stage">
             <div class="player-facade">
-              <img class="player-facade-bg" src="${esc(m.backdrop || makeBackdropUri(m))}" alt="" referrerpolicy="no-referrer" />
+              <img class="player-facade-bg" src="${esc(m.backdrop || makeBackdropUri(m))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
               <strong style="font-size:1.05rem;">${esc(m.title)} (${esc(m.year)})</strong>
               <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
                 <a href="${esc(ytSearchTrailer)}" target="_blank" rel="noopener noreferrer" class="btn btn-gold">${esc(t("searchTrailerYtBtn"))}</a>
@@ -3962,7 +4084,7 @@ const SITE_LINK = "https://movieverse-global-streaming-19sk-alpha.vercel.app";
 
           <div class="detail-layout">
             <div class="detail-poster">
-              <img src="${esc(m.poster || makePosterUri(m))}" alt="${esc(m.title)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${esc(makePosterUri(m))}'" />
+              <img src="${esc(m.poster || makePosterUri(m))}" alt="${esc(m.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${esc(makePosterUri(m))}'" />
             </div>
             <div>
               <h3 class="detail-title">${esc(m.title)}</h3>
@@ -4342,7 +4464,7 @@ const SITE_LINK = "https://movieverse-global-streaming-19sk-alpha.vercel.app";
       try {
         pendingCustomPhoto = await compressImageToDataUrl(file);
         renderProfileModalPreview();
-      } catch {
+      } catch (err) {
         showToast("Could not read image.");
       }
       e.target.value = "";
@@ -4450,28 +4572,16 @@ const SITE_LINK = "https://movieverse-global-streaming-19sk-alpha.vercel.app";
     store.set("mv_weekend_end", weekendEnd);
     const tickWeekend = () => {
       const diff = Math.max(0, weekendEnd - Date.now());
-      const hrs = String(Math.floor(diff / 3600000)).padStart(2, "0");
-      const mins = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
-      const secs = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+      const hrs = pad2(Math.floor(diff / 3600000));
+      const mins = pad2(Math.floor((diff % 3600000) / 60000));
+      const secs = pad2(Math.floor((diff % 60000) / 1000));
       if (timerEl) timerEl.textContent = `${hrs}:${mins}:${secs}`;
     };
     tickWeekend();
     setInterval(tickWeekend, 1000);
 
-    // Lightweight scroll-in animation observer
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in");
-            io.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08 });
-      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-    } else {
-      document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
-    }
+    // Ensure all sections remain visible immediately on low-end Android phones
+    document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
 
     // ESC closes modals
     document.addEventListener("keydown", (e) => {
@@ -4482,9 +4592,15 @@ const SITE_LINK = "https://movieverse-global-streaming-19sk-alpha.vercel.app";
       }
     });
 
-    // Boot
-    applyTranslations();
-    loadTmdbCatalog();
+    // Safe Boot (never requires login, never leaves a blank screen)
+    try {
+      applyTranslations();
+      window.__mvReady = true;
+      if (typeof window.__mvHideLoader === "function") window.__mvHideLoader();
+      loadTmdbCatalog().catch(() => { setLoading(false); });
+    } catch (bootErr) {
+      if (typeof window.__mvShowError === "function") window.__mvShowError();
+    }
   })();
   </script>
 </body>
