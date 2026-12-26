@@ -29,7 +29,9 @@ export default defineConfig(() => {
             const rawUrl = req.url || '';
             const [pathname, search] = rawUrl.split('?');
             const normalized = pathname.replace(/\/+$/, '') || '/';
-            if (staticRoutes.has(normalized)) {
+            if (normalized === '/analytics') {
+              req.url = `/analytics.html${search ? `?${search}` : ''}`;
+            } else if (staticRoutes.has(normalized)) {
               req.url = `${normalized}/index.html${search ? `?${search}` : ''}`;
             }
             next();
@@ -53,7 +55,9 @@ export default defineConfig(() => {
             const rawUrl = req.url || '';
             const [pathname, search] = rawUrl.split('?');
             const normalized = pathname.replace(/\/+$/, '') || '/';
-            if (staticRoutes.has(normalized)) {
+            if (normalized === '/analytics') {
+              req.url = `/analytics.html${search ? `?${search}` : ''}`;
+            } else if (staticRoutes.has(normalized)) {
               req.url = `${normalized}/index.html${search ? `?${search}` : ''}`;
             }
             next();
@@ -79,6 +83,14 @@ export default defineConfig(() => {
         },
       },
     ],
+    build: {
+      rollupOptions: {
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          analytics: path.resolve(__dirname, 'analytics.html'),
+        },
+      },
+    },
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
     optimizeDeps: {

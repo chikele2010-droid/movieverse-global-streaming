@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "AnalyticsEvent": {
+      "title": "AnalyticsEvent",
+      "description": "Anonymous daily viewer check-in record for MovieVerse daily, weekly, and monthly analytics. Stores no PII.",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "description": "UTC date string YYYY-MM-DD",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "week": {
+          "type": "string",
+          "description": "ISO week string YYYY-Www",
+          "minLength": 8,
+          "maxLength": 8,
+          "pattern": "^[0-9]{4}-W[0-9]{2}$"
+        },
+        "month": {
+          "type": "string",
+          "description": "UTC month string YYYY-MM",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^[0-9]{4}-[0-9]{2}$"
+        },
+        "page": {
+          "type": "string",
+          "description": "Visited public page pathname",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^/[a-zA-Z0-9_/-]*$"
+        },
+        "device": {
+          "type": "string",
+          "description": "Coarse device category",
+          "enum": ["android", "iphone", "desktop", "other"]
+        },
+        "visitorId": {
+          "type": "string",
+          "description": "Random anonymous browser token stored locally",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set by request.time"
+        }
+      },
+      "required": ["date", "week", "month", "page", "device", "visitorId", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Optional trusted admin marker keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["owner", "admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/analyticsEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/AnalyticsEvent" },
+      "description": "Write-once anonymous daily viewer records readable only by verified MovieVerse owner/admin."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Immutable admin allowlist records."
+    }
+  }
+}

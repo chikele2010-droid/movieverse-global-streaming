@@ -23,6 +23,12 @@
       "headers": [
         { "key": "Content-Type", "value": "text/html; charset=utf-8" }
       ]
+    },
+    {
+      "source": "/mv-track.js",
+      "headers": [
+        { "key": "Content-Type", "value": "application/javascript; charset=utf-8" }
+      ]
     }
   ],
   "rewrites": [
@@ -31,6 +37,7 @@
     { "source": "/privacy", "destination": "/privacy/index.html" },
     { "source": "/terms", "destination": "/terms/index.html" },
     { "source": "/disclaimer", "destination": "/disclaimer/index.html" },
+    { "source": "/analytics", "destination": "/analytics.html" },
     { "source": "/blog", "destination": "/blog/index.html" },
     { "source": "/blog/top-action-movies-2026", "destination": "/blog/top-action-movies-2026/index.html" },
     { "source": "/blog/best-family-movies-weekend", "destination": "/blog/best-family-movies-weekend/index.html" },
@@ -38,7 +45,7 @@
     { "source": "/blog/best-nollywood-movies-beginners", "destination": "/blog/best-nollywood-movies-beginners/index.html" },
     { "source": "/blog/movie-trailers-vs-full-movies", "destination": "/blog/movie-trailers-vs-full-movies/index.html" },
     {
-      "source": "/((?!sitemap\\.xml$|robots\\.txt$|ads\\.txt$|google40e6d6b5b0969c25\\.html$|assets/|about(?:/.*)?$|contact(?:/.*)?$|privacy(?:/.*)?$|terms(?:/.*)?$|disclaimer(?:/.*)?$|blog(?:/.*)?$).*)",
+      "source": "/((?!sitemap\\.xml$|robots\\.txt$|ads\\.txt$|mv-track\\.js$|google40e6d6b5b0969c25\\.html$|assets/|about(?:/.*)?$|contact(?:/.*)?$|privacy(?:/.*)?$|terms(?:/.*)?$|disclaimer(?:/.*)?$|analytics(?:/.*)?$|blog(?:/.*)?$).*)",
       "destination": "/index.html"
     }
   ]

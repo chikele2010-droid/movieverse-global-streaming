@@ -1,0 +1,62 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'chikele2010@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidAnalyticsEvent(data) {
+      return data.keys().hasAll(['date', 'week', 'month', 'page', 'device', 'visitorId', 'createdAt']) &&
+        data.keys().hasOnly(['date', 'week', 'month', 'page', 'device', 'visitorId', 'createdAt']) &&
+        data.date is string && data.date.size() == 10 && data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        data.week is string && data.week.size() == 8 && data.week.matches('^[0-9]{4}-W[0-9]{2}$') &&
+        data.month is string && data.month.size() == 7 && data.month.matches('^[0-9]{4}-[0-9]{2}$') &&
+        data.page is string && data.page.size() >= 1 && data.page.size() <= 80 && data.page.matches('^/[a-zA-Z0-9_/-]*$') &&
+        data.device is string && data.device in ['android', 'iphone', 'desktop', 'other'] &&
+        data.visitorId is string && data.visitorId.size() >= 4 && data.visitorId.size() <= 64 && data.visitorId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.createdAt is timestamp && data.createdAt == request.time;
+    }
+
+    match /analyticsEvents/{eventId} {
+      // Anonymous daily check-in: strictly write-once, deduped per day + visitorId
+      allow create: if isValidId(eventId) &&
+        isValidAnalyticsEvent(incoming()) &&
+        eventId == (incoming().date + '_' + incoming().visitorId);
+
+      // Only verified MovieVerse owner/admin can read, list, or delete analytics
+      allow get: if isValidId(eventId) && isAdmin();
+      allow list: if isAdmin();
+      allow update: if false;
+      allow delete: if isValidId(eventId) && isAdmin();
+    }
+
+    match /admins/{uid} {
+      allow get: if isSignedIn() && isValidId(uid) && (request.auth.uid == uid || isAdmin());
+      allow list, create, update, delete: if false;
+    }
+  }
+}

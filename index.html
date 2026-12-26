@@ -2431,6 +2431,7 @@
             <a href="/privacy">Privacy Policy</a>
             <a href="/terms">Terms of Service</a>
             <a href="/disclaimer">Disclaimer</a>
+            <a href="/analytics">Analytics</a>
           </div>
         </div>
         <div>
@@ -2587,8 +2588,73 @@
   <!-- TOAST -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- ES5-SAFE BOOT GUARD (works even on older Android WebView / Chrome) -->
+  <!-- ES5-SAFE BOOT GUARD + POLYFILLS (works on old and new Android WebView / Chrome) -->
   <script>
+    if (typeof Object.assign !== "function") {
+      Object.assign = function (target) {
+        if (target == null) { throw new TypeError("Cannot convert undefined or null to object"); }
+        var to = Object(target);
+        for (var i = 1; i < arguments.length; i++) {
+          var nextSource = arguments[i];
+          if (nextSource != null) {
+            for (var nextKey in nextSource) {
+              if (Object.prototype.hasOwnProperty.call(nextSource, nextKey)) {
+                to[nextKey] = nextSource[nextKey];
+              }
+            }
+          }
+        }
+        return to;
+      };
+    }
+    if (window.Element && !Element.prototype.matches) {
+      Element.prototype.matches =
+        Element.prototype.msMatchesSelector ||
+        Element.prototype.webkitMatchesSelector ||
+        function (s) {
+          var matches = (this.document || this.ownerDocument).querySelectorAll(s);
+          var i = matches.length;
+          while (--i >= 0 && matches.item(i) !== this) {}
+          return i > -1;
+        };
+    }
+    if (window.Element && !Element.prototype.closest) {
+      Element.prototype.closest = function (s) {
+        var el = this;
+        do {
+          if (el && el.matches && el.matches(s)) return el;
+          el = el.parentElement || el.parentNode;
+        } while (el !== null && el.nodeType === 1);
+        return null;
+      };
+    }
+    if (!Array.prototype.includes) {
+      Array.prototype.includes = function (search, start) {
+        var i = start || 0;
+        if (i < 0) i = Math.max(this.length + i, 0);
+        for (; i < this.length; i++) {
+          if (this[i] === search || (search !== search && this[i] !== this[i])) return true;
+        }
+        return false;
+      };
+    }
+    if (!String.prototype.includes) {
+      String.prototype.includes = function (search, start) {
+        if (typeof start !== "number") start = 0;
+        if (start + search.length > this.length) return false;
+        return this.indexOf(search, start) !== -1;
+      };
+    }
+    if (!String.prototype.startsWith) {
+      String.prototype.startsWith = function (search, rawPos) {
+        var pos = rawPos > 0 ? rawPos | 0 : 0;
+        return this.substring(pos, pos + search.length) === search;
+      };
+    }
+    if (window.NodeList && !NodeList.prototype.forEach) {
+      NodeList.prototype.forEach = Array.prototype.forEach;
+    }
+
     window.__mvReady = false;
     window.__mvHideLoader = function () {
       var loader = document.getElementById("appLoader");
@@ -3340,8 +3406,7 @@ const SITE_LINK = "https://movieverse-global-streaming-19sk-alpha.vercel.app";
     ===================================================================== */
     const CATEGORIES = ["All", "Nollywood", "Hollywood", "Bollywood", "K-Drama", "UK", "Animation", "Worldwide", "Series"];
 
-    let movies = SAMPLE_MOVIES.map((m) => ({
-      ...m,
+    let movies = SAMPLE_MOVIES.map((m) => Object.assign({}, m, {
       poster: makePosterUri(m),
       backdrop: makeBackdropUri(m)
     }));
@@ -3575,7 +3640,7 @@ const SITE_LINK = "https://movieverse-global-streaming-19sk-alpha.vercel.app";
       const data = await fetchJsonSafe(url);
       if (!data) return movie;
 
-      const updated = { ...movie };
+      const updated = Object.assign({}, movie);
       if (data.credits && Array.isArray(data.credits.cast)) {
         updated.cast = data.credits.cast.slice(0, 6).map((c) => c.name);
       }
@@ -3835,7 +3900,7 @@ const SITE_LINK = "https://movieverse-global-streaming-19sk-alpha.vercel.app";
       }
       section.style.display = "block";
       const pool = (searchResults && searchQuery.length >= 2) ? searchResults : movies;
-      const list = filterMoviesList(searchResults && searchQuery.length >= 2 ? searchResults.map((m) => ({ ...m })) : pool);
+      const list = filterMoviesList(searchResults && searchQuery.length >= 2 ? searchResults.map((m) => Object.assign({}, m)) : pool);
       const label = searchQuery ? `"${searchQuery}"` : (activeCategory !== "All" ? tCat(activeCategory) : t("resultsTitle"));
       document.getElementById("resultsTitle").textContent = label;
       document.getElementById("resultsCount").textContent = `${list.length} ${t("itemsLabel")}`;
@@ -4603,5 +4668,6 @@ const SITE_LINK = "https://movieverse-global-streaming-19sk-alpha.vercel.app";
     }
   })();
   </script>
+  <script src="/mv-track.js" defer></script>
 </body>
 </html>
