@@ -1834,6 +1834,94 @@
     .footer-links button:hover {
       color: var(--text);
     }
+    .plan-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .plan-switch-btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-align: center;
+      transition: border-color 160ms var(--ease), background 160ms var(--ease), color 160ms var(--ease);
+    }
+    .plan-switch-btn.active {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+      color: var(--gold-bright);
+    }
+    .selected-plan-summary {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold-border);
+      text-align: center;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+    .selected-plan-summary strong { color: var(--gold-bright); font-size: 1.05rem; }
+    .bank-card {
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--gold-border);
+      margin-bottom: 12px;
+    }
+    .bank-card-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+    .bank-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.88rem;
+      padding: 2px 0;
+    }
+    .bank-row span:first-child { color: var(--muted); }
+    .bank-row strong { color: var(--text); text-align: right; }
+    .bank-acct-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.02rem;
+      color: var(--gold-bright) !important;
+      letter-spacing: 0.04em;
+    }
+    .transfer-steps {
+      margin: 14px 0 14px 18px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.86rem;
+      color: rgba(245, 242, 235, 0.92);
+      line-height: 1.5;
+    }
+    .transfer-warning {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(224, 90, 79, 0.14);
+      border: 1px solid rgba(224, 90, 79, 0.45);
+      color: #ffb8b2;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .btn-email {
+      background: var(--surface-3);
+      color: var(--text);
+      border: 1px solid var(--gold-border);
+    }
+    .btn-email:hover { background: rgba(212, 175, 55, 0.18); }
   </style>
 </head>
 <body>
@@ -2129,7 +2217,7 @@
             <div>
               <div class="plan-name">BASIC PLAN</div>
               <div class="plan-price">₦1,500<span class="plan-period">/ month</span></div>
-              <div class="plan-region-prices">Outside Nigeria: $2.99 / month</div>
+              <div class="plan-region-prices">Manual Bank Transfer (PalmPay / OPay)</div>
             </div>
             <ul class="plan-features">
               <li>Watch in 720p HD</li>
@@ -2138,7 +2226,7 @@
               <li>Access to all movies & series</li>
               <li>Watch online only — No downloads</li>
             </ul>
-            <button type="button" class="btn btn-outline-gold btn-block open-premium-popup">Subscribe Now</button>
+            <button type="button" class="btn btn-outline-gold btn-block open-premium-popup" data-plan="Basic">Pay ₦1,500 — Bank Transfer</button>
           </div>
 
           <!-- PREMIUM PLAN (BIGGER, GOLD BORDER, MOST POPULAR) -->
@@ -2147,7 +2235,7 @@
             <div>
               <div class="plan-name" data-i18n="premiumPlanName">PREMIUM PLAN</div>
               <div class="plan-price">₦2,500<span class="plan-period">/ month</span></div>
-              <div class="plan-region-prices">Outside Nigeria: $4.99 / month</div>
+              <div class="plan-region-prices">Manual Bank Transfer (PalmPay / OPay)</div>
             </div>
             <ul class="plan-features">
               <li>Watch in 1080p / 4K</li>
@@ -2162,10 +2250,10 @@
               <input type="text" id="premiumNameInput" class="text-input" maxlength="24" data-i18n-placeholder="optionalNamePlaceholder" placeholder="Enter your display name" />
             </div>
 
-            <button type="button" class="btn btn-gold btn-block open-premium-popup" data-i18n="payPremiumBtn">Pay ₦2,500 on Flutterwave</button>
+            <button type="button" class="btn btn-gold btn-block open-premium-popup" data-plan="Premium" data-i18n="payPremiumBtn">Pay ₦2,500 by Bank Transfer</button>
             <button type="button" class="btn btn-wa btn-block" id="waActivateBtn">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.1c-.2.6-1.3 1.2-1.9 1.2-.5.1-1.1.1-1.8-.1a16.5 16.5 0 0 1-5.6-3.7c-1.5-1.5-2.6-3.3-2.9-4.1-.3-.8-.1-1.8.6-2.4.4-.4.9-.5 1.2-.5h.8c.3 0 .6.1.8.6l1 2.4c.1.2.1.5-.1.7l-.5.6c-.2.2-.3.4-.1.7.4.7 1.1 1.6 2 2.3.9.7 1.7 1.1 2.3 1.3.3.1.5 0 .7-.2l.8-1c.2-.3.5-.3.8-.2l2.1 1c.3.1.5.3.6.5.1.3.1.8-.2 1.4z"/></svg>
-              <span data-i18n="sendScreenshotBtn">Send Payment Screenshot on WhatsApp</span>
+              <span data-i18n="sendScreenshotBtn">Send Receipt on WhatsApp</span>
             </button>
           </div>
         </div>
@@ -2192,18 +2280,18 @@
         <div class="steps-grid">
           <div class="step-card">
             <div class="step-num">01</div>
-            <div class="step-title">Choose a Plan</div>
-            <div class="step-desc">Choose Basic or Premium and click Subscribe Now.</div>
+            <div class="step-title">Transfer Exact Amount</div>
+            <div class="step-desc">Transfer Basic ₦1,500 or Premium ₦2,500 to our PalmPay or OPay account shown after tapping a plan.</div>
           </div>
           <div class="step-card">
             <div class="step-num">02</div>
-            <div class="step-title">Complete Payment</div>
-            <div class="step-desc">Pay securely with Flutterwave, Paystack (Nigeria), or Stripe (International).</div>
+            <div class="step-title">Screenshot &amp; Send Receipt</div>
+            <div class="step-desc">Send your receipt + MovieVerse email + plan name to WhatsApp 08124642213 or chikele2010@gmail.com.</div>
           </div>
           <div class="step-card">
             <div class="step-num">03</div>
-            <div class="step-title">Refresh Account</div>
-            <div class="step-desc">After payment, click Refresh Account to activate Premium. If it does not activate, send your receipt, phone number, and User ID on WhatsApp.</div>
+            <div class="step-title">Manual Activation</div>
+            <div class="step-desc">Activation is not automatic. Your plan is activated manually within 24 hours after payment is confirmed.</div>
           </div>
         </div>
         <div class="userid-box">
@@ -2347,27 +2435,56 @@
     </div>
   </div>
 
-  <!-- PREMIUM PAYMENT POPUP MODAL (Option A Nigeria / Option B International) -->
+  <!-- MANUAL BANK TRANSFER PAYMENT MODAL -->
   <div class="modal-backdrop" id="premiumPopupModal" role="dialog" aria-modal="true" aria-labelledby="premiumPopupTitle">
     <div class="modal-panel narrow">
       <div class="modal-topbar">
-        <div class="modal-topbar-title" id="premiumPopupTitle">Go Premium - No Ads + Early Access</div>
+        <div class="modal-topbar-title" id="premiumPopupTitle">Pay by Bank Transfer</div>
         <button type="button" class="modal-close" id="closePremiumPopup" aria-label="Close">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
       <div class="modal-body">
-        <div class="region-pay-card">
-          <h4>Option A — For Nigeria</h4>
-          <p>Basic: <strong>₦1,500 / month</strong> (720p HD, 2 devices)<br/>Premium: <strong>₦2,500 / month</strong> (1080p/4K, 4 devices, Early Access)<br/>Pay with Flutterwave / Paystack.</p>
+        <div class="plan-switch" role="tablist" aria-label="Select Plan">
+          <button type="button" class="plan-switch-btn" id="switchBasicBtn" data-select-plan="Basic">Basic — ₦1,500/mo</button>
+          <button type="button" class="plan-switch-btn active" id="switchPremiumBtn" data-select-plan="Premium">Premium — ₦2,500/mo</button>
         </div>
-        <div class="region-pay-card">
-          <h4>Option B — For Outside Nigeria</h4>
-          <p>Basic: <strong>$2.99 / month</strong> (720p HD, 2 devices)<br/>Premium: <strong>$4.99 / month</strong> (1080p/4K, 4 devices, Early Access)<br/>Pay with Flutterwave / Stripe.</p>
+
+        <div class="selected-plan-summary" id="selectedPlanSummary">
+          Selected Plan: <strong>Premium Plan — ₦2,500 per month</strong>
         </div>
-        <p style="font-size:0.82rem;color:var(--muted);margin-bottom:14px;">Watch Online Only — No Downloads. You must be 18 years or older to subscribe to Premium.</p>
-        <a href="[PASTE YOUR FLUTTERWAVE LINK HERE]" id="popupFlutterwaveBtn" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-block" style="margin-bottom:10px;">Pay Now With Flutterwave</a>
-        <button type="button" class="btn btn-wa btn-block" id="popupWaBtn">Send Payment Screenshot on WhatsApp</button>
+
+        <p style="font-size:0.84rem;font-weight:700;color:var(--text);margin-bottom:8px;">Pay to ONE of these accounts:</p>
+
+        <div class="bank-card">
+          <div class="bank-card-label">Account 1</div>
+          <div class="bank-row"><span>Bank</span><strong>PalmPay</strong></div>
+          <div class="bank-row"><span>Account Number</span><strong class="bank-acct-num">8104901545</strong></div>
+          <div class="bank-row"><span>Account Name</span><strong>Blessing Okuwumunyi Nududi</strong></div>
+          <button type="button" class="btn btn-outline-gold btn-block" id="copyPalmPayBtn" style="margin-top:10px;min-height:42px;">Copy PalmPay Number</button>
+        </div>
+
+        <div class="bank-card">
+          <div class="bank-card-label">Account 2</div>
+          <div class="bank-row"><span>Bank</span><strong>OPay</strong></div>
+          <div class="bank-row"><span>Account Number</span><strong class="bank-acct-num">7025140356</strong></div>
+          <div class="bank-row"><span>Account Name</span><strong>Blessing Okuwumunyi Nududi</strong></div>
+          <button type="button" class="btn btn-outline-gold btn-block" id="copyOPayBtn" style="margin-top:10px;min-height:42px;">Copy OPay Number</button>
+        </div>
+
+        <p style="font-size:0.86rem;font-weight:700;color:var(--gold-bright);margin-top:14px;">Instructions:</p>
+        <ol class="transfer-steps">
+          <li>Transfer exact amount for your plan: Basic ₦1,500 or Premium ₦2,500.</li>
+          <li>Screenshot your receipt.</li>
+          <li>Send receipt + your MovieVerse email + plan name to WhatsApp: <strong>08124642213</strong> or email: <strong>chikele2010@gmail.com</strong></li>
+          <li>Your plan will be activated manually within 24 hours after payment is confirmed.</li>
+        </ol>
+
+        <div class="transfer-warning">Do not pay to any other account. Activation is not automatic.</div>
+
+        <button type="button" class="btn btn-wa btn-block" id="popupWaBtn" style="margin-bottom:10px;">Send Receipt on WhatsApp</button>
+        <a href="mailto:chikele2010@gmail.com?subject=MovieVerse%20Plan%20Payment" id="popupEmailBtn" class="btn btn-email btn-block">Send Receipt by Email</a>
+        <p style="font-size:0.78rem;color:var(--muted);margin-top:12px;text-align:center;">Watch Online Only — No Downloads. You must be 18 years or older to subscribe.</p>
       </div>
     </div>
   </div>
@@ -2383,9 +2500,6 @@ const TMDB_API_KEY = "e4156509c960a720c2a07d495eeadb26";
 
 // PUT YOUR VERCEL LINK HERE
 const SITE_LINK = "https://movieverse-global-streaming-19sk-alpha.vercel.app";
-
-// PUT YOUR FLUTTERWAVE LINK HERE
-const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
 
   (() => {
     "use strict";
@@ -2439,9 +2553,9 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         premF1: "Unlock all locked Premium movies & series", premF2: "Direct YouTube full-movie links where legally available",
         premF3: "Priority daily movie updates & Top 10 picks", premF4: "Fast WhatsApp activation & personal support",
         optionalNameLabel: "Your Name (optional for Premium activation)", optionalNamePlaceholder: "Enter your display name",
-        payPremiumBtn: "Pay ₦2,500 on Flutterwave", sendScreenshotBtn: "Send Payment Screenshot on WhatsApp",
+        payPremiumBtn: "Pay ₦2,500 by Bank Transfer", sendScreenshotBtn: "Send Receipt on WhatsApp",
         howToTitle: "How To Get Premium", step1Title: "Tap Pay ₦2,500",
-        step1Desc: "Click the gold Flutterwave button above and complete your secure payment using card, transfer, or USSD.",
+        step1Desc: "Transfer Basic ₦1,500 or Premium ₦2,500 to our PalmPay or OPay account.",
         step2Title: "Take a Screenshot", step2Desc: "Save or screenshot your payment confirmation receipt right after payment finishes.",
         step3Title: "Send on WhatsApp", step3Desc: "Tap 'Send Payment Screenshot on WhatsApp' with your name to activate Premium quickly.",
         viralTitle: "Share MovieVerse With Friends",
@@ -2457,7 +2571,7 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         resultsTitle: "Results", itemsLabel: "titles", noResultsTitle: "No movies found", noResultsDesc: "Try another title or clear your filters.",
         emptyListTitle: "Your list is empty", emptyListDesc: "Tap My List on any movie to save it here.",
         lockedLabel: "Premium", lockModalTitle: "Premium Title Locked",
-        lockModalDesc: "Pay ₦2,500 once via Flutterwave and send your payment screenshot on WhatsApp to unlock Premium titles.",
+        lockModalDesc: "Transfer ₦2,500 by bank transfer (PalmPay or OPay) and send your receipt on WhatsApp or email. Manual activation within 24 hours.",
         fullMovieBtn: "Watch Full Movie (YouTube)", trailerTabBtn: "Official Trailer",
         searchYtBtn: "Search This Movie On YouTube", searchTrailerYtBtn: "Search Trailer On YouTube",
         tapPlayTrailer: "Tap to load trailer (low data)", tapPlayFull: "Tap to load full movie (low data)",
@@ -2467,8 +2581,7 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         profileTitle: "Customize Profile", profileSavedLocal: "Saved locally on this device",
         displayNameLabel: "Display Name", pickAvatarLabel: "Choose an Avatar",
         uploadPhotoBtn: "Upload Photo", removePhotoBtn: "Remove Photo", saveProfileBtn: "Save Profile",
-        profileSavedToast: "Profile saved!", welcomeBack: "Welcome back", guestName: "Guest",
-        payPlaceholderToast: "Replace [PASTE YOUR FLUTTERWAVE LINK HERE] with your real Flutterwave link to accept payments."
+        profileSavedToast: "Profile saved!", welcomeBack: "Welcome back", guestName: "Guest"
       },
       fr: {
         navHome: "Accueil", navSearch: "Rechercher", navCategories: "Catégories", navMyList: "Ma Liste", navPremium: "Premium",
@@ -2484,9 +2597,9 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         premF1: "Débloquez tous les films et séries Premium", premF2: "Films complets légaux sur YouTube si disponibles",
         premF3: "Mises à jour quotidiennes et Top 10", premF4: "Activation rapide via WhatsApp",
         optionalNameLabel: "Votre nom (optionnel pour Premium)", optionalNamePlaceholder: "Entrez votre nom",
-        payPremiumBtn: "Payer ₦2,500 sur Flutterwave", sendScreenshotBtn: "Envoyer la capture sur WhatsApp",
+        payPremiumBtn: "Pay ₦2,500 by Bank Transfer", sendScreenshotBtn: "Envoyer la capture sur WhatsApp",
         howToTitle: "Comment obtenir Premium", step1Title: "Payez ₦2,500",
-        step1Desc: "Cliquez sur Flutterwave et payez par carte ou virement.",
+        step1Desc: "Transfer Basic ₦1,500 or Premium ₦2,500 to our PalmPay or OPay account.",
         step2Title: "Faites une capture", step2Desc: "Enregistrez la preuve de paiement après la transaction.",
         step3Title: "Envoyez sur WhatsApp", step3Desc: "Envoyez la capture avec votre nom sur WhatsApp pour activer.",
         viralTitle: "Partagez MovieVerse", viralDesc: "Partagez Nollywood, Hollywood, Bollywood, K-Drama et Séries avec vos amis.",
@@ -2500,7 +2613,7 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         resultsTitle: "Résultats", itemsLabel: "titres", noResultsTitle: "Aucun film trouvé", noResultsDesc: "Essayez un autre titre.",
         emptyListTitle: "Votre liste est vide", emptyListDesc: "Ajoutez des films à Ma Liste.",
         lockedLabel: "Premium", lockModalTitle: "Titre Premium verrouillé",
-        lockModalDesc: "Payez ₦2,500 via Flutterwave puis envoyez votre capture sur WhatsApp pour débloquer.",
+        lockModalDesc: "Transfer ₦2,500 by bank transfer (PalmPay or OPay) and send your receipt on WhatsApp or email. Manual activation within 24 hours.",
         fullMovieBtn: "Film complet (YouTube)", trailerTabBtn: "Bande-annonce",
         searchYtBtn: "Chercher ce film sur YouTube", searchTrailerYtBtn: "Chercher la bande-annonce",
         tapPlayTrailer: "Toucher pour charger (faible data)", tapPlayFull: "Charger le film complet",
@@ -2510,8 +2623,7 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         profileTitle: "Personnaliser le profil", profileSavedLocal: "Enregistré sur cet appareil",
         displayNameLabel: "Nom d'affichage", pickAvatarLabel: "Choisir un avatar",
         uploadPhotoBtn: "Importer une photo", removePhotoBtn: "Supprimer", saveProfileBtn: "Enregistrer",
-        profileSavedToast: "Profil enregistré !", welcomeBack: "Bienvenue", guestName: "Invité",
-        payPlaceholderToast: "Remplacez [PASTE YOUR FLUTTERWAVE LINK HERE] par votre vrai lien Flutterwave."
+        profileSavedToast: "Profil enregistré !", welcomeBack: "Bienvenue", guestName: "Invité"
       },
       es: {
         navHome: "Inicio", navSearch: "Buscar", navCategories: "Categorías", navMyList: "Mi Lista", navPremium: "Premium",
@@ -2527,9 +2639,9 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         premF1: "Desbloquea todas las películas Premium", premF2: "Enlaces legales completos en YouTube cuando existan",
         premF3: "Actualizaciones diarias y Top 10", premF4: "Activación rápida por WhatsApp",
         optionalNameLabel: "Tu nombre (opcional para Premium)", optionalNamePlaceholder: "Escribe tu nombre",
-        payPremiumBtn: "Pagar ₦2,500 en Flutterwave", sendScreenshotBtn: "Enviar captura por WhatsApp",
+        payPremiumBtn: "Pay ₦2,500 by Bank Transfer", sendScreenshotBtn: "Enviar captura por WhatsApp",
         howToTitle: "Cómo obtener Premium", step1Title: "Paga ₦2,500",
-        step1Desc: "Pulsa el botón dorado de Flutterwave y completa el pago.",
+        step1Desc: "Transfer Basic ₦1,500 or Premium ₦2,500 to our PalmPay or OPay account.",
         step2Title: "Haz una captura", step2Desc: "Guarda el comprobante de pago.",
         step3Title: "Envía por WhatsApp", step3Desc: "Envíanos la captura con tu nombre para activar Premium.",
         viralTitle: "Comparte MovieVerse", viralDesc: "Comparte películas de todo el mundo con tus amigos.",
@@ -2543,7 +2655,7 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         resultsTitle: "Resultados", itemsLabel: "títulos", noResultsTitle: "Sin resultados", noResultsDesc: "Prueba otro título o limpia filtros.",
         emptyListTitle: "Tu lista está vacía", emptyListDesc: "Guarda películas aquí con un toque.",
         lockedLabel: "Premium", lockModalTitle: "Título Premium bloqueado",
-        lockModalDesc: "Paga ₦2,500 en Flutterwave y envía la captura por WhatsApp para desbloquear.",
+        lockModalDesc: "Transfer ₦2,500 by bank transfer (PalmPay or OPay) and send your receipt on WhatsApp or email. Manual activation within 24 hours.",
         fullMovieBtn: "Película completa (YouTube)", trailerTabBtn: "Tráiler oficial",
         searchYtBtn: "Buscar esta película en YouTube", searchTrailerYtBtn: "Buscar tráiler en YouTube",
         tapPlayTrailer: "Toca para cargar tráiler", tapPlayFull: "Toca para cargar película",
@@ -2553,8 +2665,7 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         profileTitle: "Personalizar perfil", profileSavedLocal: "Guardado en este dispositivo",
         displayNameLabel: "Nombre", pickAvatarLabel: "Elige un avatar",
         uploadPhotoBtn: "Subir foto", removePhotoBtn: "Quitar foto", saveProfileBtn: "Guardar perfil",
-        profileSavedToast: "¡Perfil guardado!", welcomeBack: "Hola", guestName: "Invitado",
-        payPlaceholderToast: "Reemplaza [PASTE YOUR FLUTTERWAVE LINK HERE] con tu enlace real."
+        profileSavedToast: "¡Perfil guardado!", welcomeBack: "Hola", guestName: "Invitado"
       },
       pt: {
         navHome: "Início", navSearch: "Buscar", navCategories: "Categorias", navMyList: "Minha Lista", navPremium: "Premium",
@@ -2570,8 +2681,8 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         premF1: "Desbloqueie filmes Premium", premF2: "Filmes legais no YouTube quando disponíveis",
         premF3: "Atualizações diárias", premF4: "Ativação rápida no WhatsApp",
         optionalNameLabel: "Seu nome (opcional)", optionalNamePlaceholder: "Digite seu nome",
-        payPremiumBtn: "Pagar ₦2,500 no Flutterwave", sendScreenshotBtn: "Enviar comprovante no WhatsApp",
-        howToTitle: "Como ativar o Premium", step1Title: "Pague ₦2,500", step1Desc: "Use o botão Flutterwave para pagar.",
+        payPremiumBtn: "Pay ₦2,500 by Bank Transfer", sendScreenshotBtn: "Enviar comprovante no WhatsApp",
+        howToTitle: "Como ativar o Premium", step1Title: "Pague ₦2,500", step1Desc: "Transfer Basic ₦1,500 or Premium ₦2,500 to our PalmPay or OPay account.",
         step2Title: "Tire um print", step2Desc: "Salve o comprovante do pagamento.",
         step3Title: "Envie no WhatsApp", step3Desc: "Mande o print com seu nome para ativação.",
         viralTitle: "Compartilhe o MovieVerse", viralDesc: "Convide amigos para assistir trailers e filmes de todo o mundo.",
@@ -2585,7 +2696,7 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         resultsTitle: "Resultados", itemsLabel: "títulos", noResultsTitle: "Nada encontrado", noResultsDesc: "Tente outro título.",
         emptyListTitle: "Lista vazia", emptyListDesc: "Toque em Minha Lista para salvar filmes.",
         lockedLabel: "Premium", lockModalTitle: "Título Premium bloqueado",
-        lockModalDesc: "Pague ₦2,500 no Flutterwave e envie o print no WhatsApp.",
+        lockModalDesc: "Transfer ₦2,500 by bank transfer (PalmPay or OPay) and send your receipt on WhatsApp or email. Manual activation within 24 hours.",
         fullMovieBtn: "Filme completo (YouTube)", trailerTabBtn: "Trailer oficial",
         searchYtBtn: "Buscar este filme no YouTube", searchTrailerYtBtn: "Buscar trailer no YouTube",
         tapPlayTrailer: "Toque para carregar trailer", tapPlayFull: "Carregar filme completo",
@@ -2595,8 +2706,7 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         profileTitle: "Personalizar perfil", profileSavedLocal: "Salvo neste aparelho",
         displayNameLabel: "Nome de exibição", pickAvatarLabel: "Escolha um avatar",
         uploadPhotoBtn: "Enviar foto", removePhotoBtn: "Remover foto", saveProfileBtn: "Salvar perfil",
-        profileSavedToast: "Perfil salvo!", welcomeBack: "Olá", guestName: "Convidado",
-        payPlaceholderToast: "Substitua [PASTE YOUR FLUTTERWAVE LINK HERE] pelo seu link real."
+        profileSavedToast: "Perfil salvo!", welcomeBack: "Olá", guestName: "Convidado"
       },
       hi: {
         navHome: "होम", navSearch: "खोजें", navCategories: "श्रेणियाँ", navMyList: "मेरी लिस्ट", navPremium: "प्रीमियम",
@@ -2612,8 +2722,8 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         premF1: "सभी प्रीमियम फिल्में अनलॉक करें", premF2: "कानूनी YouTube फुल मूवी लिंक",
         premF3: "रोज़ नए अपडेट और टॉप 10", premF4: "व्हाट्सऐप पर तेज़ एक्टिवेशन",
         optionalNameLabel: "आपका नाम (वैकल्पिक)", optionalNamePlaceholder: "अपना नाम लिखें",
-        payPremiumBtn: "Flutterwave पर ₦2,500 दें", sendScreenshotBtn: "WhatsApp पर स्क्रीनशॉट भेजें",
-        howToTitle: "प्रीमियम कैसे लें", step1Title: "₦2,500 भुगतान करें", step1Desc: "Flutterwave बटन दबाकर भुगतान पूरा करें।",
+        payPremiumBtn: "Pay ₦2,500 by Bank Transfer", sendScreenshotBtn: "WhatsApp पर स्क्रीनशॉट भेजें",
+        howToTitle: "प्रीमियम कैसे लें", step1Title: "₦2,500 भुगतान करें", step1Desc: "Transfer Basic ₦1,500 or Premium ₦2,500 to our PalmPay or OPay account.",
         step2Title: "स्क्रीनशॉट लें", step2Desc: "भुगतान की रसीद का स्क्रीनशॉट लें।",
         step3Title: "WhatsApp पर भेजें", step3Desc: "एक्टिवेशन के लिए नाम और स्क्रीनशॉट भेजें।",
         viralTitle: "दोस्तों के साथ शेयर करें", viralDesc: "MovieVerse को अपने दोस्तों के साथ शेयर करें।",
@@ -2627,7 +2737,7 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         resultsTitle: "परिणाम", itemsLabel: "टाइटल", noResultsTitle: "कोई फिल्म नहीं मिली", noResultsDesc: "दूसरा नाम खोजें।",
         emptyListTitle: "आपकी लिस्ट खाली है", emptyListDesc: "किसी फिल्म को सेव करने के लिए मेरी लिस्ट दबाएँ।",
         lockedLabel: "प्रीमियम", lockModalTitle: "प्रीमियम फिल्म लॉक है",
-        lockModalDesc: "Flutterwave पर ₦2,500 देकर WhatsApp पर स्क्रीनशॉट भेजें।",
+        lockModalDesc: "Transfer ₦2,500 by bank transfer (PalmPay or OPay) and send your receipt on WhatsApp or email. Manual activation within 24 hours.",
         fullMovieBtn: "फुल मूवी (YouTube)", trailerTabBtn: "ऑफिशियल ट्रेलर",
         searchYtBtn: "YouTube पर यह फिल्म खोजें", searchTrailerYtBtn: "YouTube पर ट्रेलर खोजें",
         tapPlayTrailer: "ट्रेलर लोड करने के लिए टैप करें", tapPlayFull: "फुल मूवी लोड करें",
@@ -2637,8 +2747,7 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         profileTitle: "प्रोफ़ाइल कस्टमाइज़ करें", profileSavedLocal: "इस डिवाइस पर सेव",
         displayNameLabel: "नाम", pickAvatarLabel: "अवतार चुनें",
         uploadPhotoBtn: "फोटो अपलोड करें", removePhotoBtn: "फोटो हटाएँ", saveProfileBtn: "प्रोफ़ाइल सेव करें",
-        profileSavedToast: "प्रोफ़ाइल सेव हो गई!", welcomeBack: "स्वागत है", guestName: "गेस्ट",
-        payPlaceholderToast: "कृपया असली Flutterwave लिंक डालें।"
+        profileSavedToast: "प्रोफ़ाइल सेव हो गई!", welcomeBack: "स्वागत है", guestName: "गेस्ट"
       },
       ko: {
         navHome: "홈", navSearch: "검색", navCategories: "카테고리", navMyList: "내 목록", navPremium: "프리미엄",
@@ -2654,8 +2763,8 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         premF1: "잠긴 프리미엄 콘텐츠 해제", premF2: "합법 YouTube 전체 영화 링크 제공",
         premF3: "매일 업데이트 & Top 10", premF4: "빠른 WhatsApp 인증",
         optionalNameLabel: "이름 (선택)", optionalNamePlaceholder: "이름을 입력하세요",
-        payPremiumBtn: "Flutterwave ₦2,500 결제", sendScreenshotBtn: "WhatsApp으로 영수증 전송",
-        howToTitle: "프리미엄 가입 방법", step1Title: "₦2,500 결제", step1Desc: "Flutterwave 버튼으로 결제를 완료하세요.",
+        payPremiumBtn: "Pay ₦2,500 by Bank Transfer", sendScreenshotBtn: "WhatsApp으로 영수증 전송",
+        howToTitle: "프리미엄 가입 방법", step1Title: "₦2,500 결제", step1Desc: "Transfer Basic ₦1,500 or Premium ₦2,500 to our PalmPay or OPay account.",
         step2Title: "스크린샷 저장", step2Desc: "결제 완료 화면을 캡처하세요.",
         step3Title: "WhatsApp 전송", step3Desc: "이름과 캡처를 보내면 바로 활성화됩니다.",
         viralTitle: "친구에게 공유하기", viralDesc: "MovieVerse를 친구들과 함께 즐기세요.",
@@ -2669,7 +2778,7 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         resultsTitle: "검색 결과", itemsLabel: "편", noResultsTitle: "결과 없음", noResultsDesc: "다른 제목을 검색해보세요.",
         emptyListTitle: "목록이 비어 있습니다", emptyListDesc: "좋아하는 영화를 저장하세요.",
         lockedLabel: "프리미엄", lockModalTitle: "프리미엄 잠금 콘텐츠",
-        lockModalDesc: "₦2,500 결제 후 WhatsApp으로 스크린샷을 보내 해제하세요.",
+        lockModalDesc: "Transfer ₦2,500 by bank transfer (PalmPay or OPay) and send your receipt on WhatsApp or email. Manual activation within 24 hours.",
         fullMovieBtn: "전체 영화 (YouTube)", trailerTabBtn: "공식 예고편",
         searchYtBtn: "YouTube에서 영화 검색", searchTrailerYtBtn: "YouTube에서 예고편 검색",
         tapPlayTrailer: "눌러서 예고편 재생 (저용량)", tapPlayFull: "눌러서 전체 영화 재생",
@@ -2679,8 +2788,7 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         profileTitle: "프로필 꾸미기", profileSavedLocal: "이 기기에 저장됩니다",
         displayNameLabel: "표시 이름", pickAvatarLabel: "아바타 선택",
         uploadPhotoBtn: "사진 업로드", removePhotoBtn: "사진 삭제", saveProfileBtn: "저장",
-        profileSavedToast: "프로필 저장 완료!", welcomeBack: "환영합니다", guestName: "게스트",
-        payPlaceholderToast: "실제 Flutterwave 링크로 교체해주세요."
+        profileSavedToast: "프로필 저장 완료!", welcomeBack: "환영합니다", guestName: "게스트"
       },
       ar: {
         navHome: "الرئيسية", navSearch: "بحث", navCategories: "الأقسام", navMyList: "قائمتي", navPremium: "بريميوم",
@@ -2696,8 +2804,8 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         premF1: "فتح جميع أفلام بريميوم", premF2: "روابط أفلام يوتيوب القانونية",
         premF3: "تحديثات يومية وتوب 10", premF4: "تفعيل سريع عبر واتساب",
         optionalNameLabel: "اسمك (اختياري)", optionalNamePlaceholder: "أدخل اسمك",
-        payPremiumBtn: "ادفع ₦2,500 عبر Flutterwave", sendScreenshotBtn: "أرسل لقطة الدفع على واتساب",
-        howToTitle: "كيف تحصل على بريميوم", step1Title: "ادفع ₦2,500", step1Desc: "اضغط زر Flutterwave وأكمل الدفع.",
+        payPremiumBtn: "Pay ₦2,500 by Bank Transfer", sendScreenshotBtn: "أرسل لقطة الدفع على واتساب",
+        howToTitle: "كيف تحصل على بريميوم", step1Title: "ادفع ₦2,500", step1Desc: "Transfer Basic ₦1,500 or Premium ₦2,500 to our PalmPay or OPay account.",
         step2Title: "التقط صورة للإيصال", step2Desc: "احفظ لقطة شاشة لتأكيد الدفع.",
         step3Title: "أرسل على واتساب", step3Desc: "أرسل الصورة مع اسمك للتفعيل الفوري.",
         viralTitle: "شارك MovieVerse", viralDesc: "شارك أفضل الأفلام والمسلسلات مع أصدقائك.",
@@ -2711,7 +2819,7 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         resultsTitle: "النتائج", itemsLabel: "عنوان", noResultsTitle: "لا توجد نتائج", noResultsDesc: "جرب اسماً آخر.",
         emptyListTitle: "قائمتك فارغة", emptyListDesc: "احفظ أفلامك المفضلة هنا.",
         lockedLabel: "بريميوم", lockModalTitle: "محتوى بريميوم مغلق",
-        lockModalDesc: "ادفع ₦2,500 عبر Flutterwave وأرسل صورة الإيصال على واتساب للفتح.",
+        lockModalDesc: "Transfer ₦2,500 by bank transfer (PalmPay or OPay) and send your receipt on WhatsApp or email. Manual activation within 24 hours.",
         fullMovieBtn: "الفيلم الكامل (يوتيوب)", trailerTabBtn: "الإعلان الرسمي",
         searchYtBtn: "ابحث عن الفيلم على يوتيوب", searchTrailerYtBtn: "ابحث عن الإعلان",
         tapPlayTrailer: "اضغط لتشغيل الإعلان", tapPlayFull: "اضغط لتشغيل الفيلم",
@@ -2721,8 +2829,7 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         profileTitle: "تخصيص الملف الشخصي", profileSavedLocal: "محفوظ على هذا الجهاز",
         displayNameLabel: "الاسم المعروض", pickAvatarLabel: "اختر صورة رمزية",
         uploadPhotoBtn: "رفع صورة", removePhotoBtn: "حذف الصورة", saveProfileBtn: "حفظ الملف",
-        profileSavedToast: "تم حفظ الملف الشخصي!", welcomeBack: "مرحباً", guestName: "ضيف",
-        payPlaceholderToast: "استبدل رابط Flutterwave برابطك الحقيقي."
+        profileSavedToast: "تم حفظ الملف الشخصي!", welcomeBack: "مرحباً", guestName: "ضيف"
       },
       sw: {
         navHome: "Nyumbani", navSearch: "Tafuta", navCategories: "Aina", navMyList: "Orodha Yangu", navPremium: "Premium",
@@ -2738,8 +2845,8 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         premF1: "Fungua filamu zote za Premium", premF2: "Filamu kamili halali kwenye YouTube",
         premF3: "Filamu mpya kila siku", premF4: "Uanzishaji wa haraka WhatsApp",
         optionalNameLabel: "Jina Lako (hiari)", optionalNamePlaceholder: "Weka jina lako",
-        payPremiumBtn: "Lipa ₦2,500 Flutterwave", sendScreenshotBtn: "Tuma Picha ya Malipo WhatsApp",
-        howToTitle: "Jinsi ya Kupata Premium", step1Title: "Lipa ₦2,500", step1Desc: "Bonyeza kitufe cha Flutterwave ulipie.",
+        payPremiumBtn: "Pay ₦2,500 by Bank Transfer", sendScreenshotBtn: "Tuma Picha ya Malipo WhatsApp",
+        howToTitle: "Jinsi ya Kupata Premium", step1Title: "Lipa ₦2,500", step1Desc: "Transfer Basic ₦1,500 or Premium ₦2,500 to our PalmPay or OPay account.",
         step2Title: "Piga Screenshot", step2Desc: "Hifadhi risiti ya malipo yako.",
         step3Title: "Tuma WhatsApp", step3Desc: "Tuma screenshot na jina lako tuwashe Premium.",
         viralTitle: "Shiriki MovieVerse", viralDesc: "Waalike marafiki wako wafurahie filamu duniani kote.",
@@ -2753,7 +2860,7 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         resultsTitle: "Matokeo", itemsLabel: "filamu", noResultsTitle: "Hakuna filamu", noResultsDesc: "Jaribu jina lingine.",
         emptyListTitle: "Orodha ni tupu", emptyListDesc: "Hifadhi filamu hapa.",
         lockedLabel: "Premium", lockModalTitle: "Filamu ya Premium Imefungwa",
-        lockModalDesc: "Lipa ₦2,500 Flutterwave kisha tuma screenshot WhatsApp.",
+        lockModalDesc: "Transfer ₦2,500 by bank transfer (PalmPay or OPay) and send your receipt on WhatsApp or email. Manual activation within 24 hours.",
         fullMovieBtn: "Filamu Kamili (YouTube)", trailerTabBtn: "Trela Rasmi",
         searchYtBtn: "Tafuta Filamu Hii YouTube", searchTrailerYtBtn: "Tafuta Trela YouTube",
         tapPlayTrailer: "Gusa kutazama trela", tapPlayFull: "Gusa kutazama filamu",
@@ -2763,8 +2870,7 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         profileTitle: "Badilisha Wasifu", profileSavedLocal: "Imehifadhiwa kwenye simu hii",
         displayNameLabel: "Jina", pickAvatarLabel: "Chagua Picha ya Avatar",
         uploadPhotoBtn: "Pakia Picha", removePhotoBtn: "Ondoa Picha", saveProfileBtn: "Hifadhi",
-        profileSavedToast: "Wasifu umehifadhiwa!", welcomeBack: "Karibu tena", guestName: "Mgeni",
-        payPlaceholderToast: "Weka kiungo chako halisi cha Flutterwave."
+        profileSavedToast: "Wasifu umehifadhiwa!", welcomeBack: "Karibu tena", guestName: "Mgeni"
       },
       yo: {
         navHome: "Ilé", navSearch: "Wá", navCategories: "Ẹ̀ka", navMyList: "Àtòjọ Mi", navPremium: "Premium",
@@ -2780,8 +2886,8 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         premF1: "Ṣí gbogbo fíìmù Premium", premF2: "Fíìmù gidi lórí YouTube tó bá wà",
         premF3: "Ìmúdójúìwọ̀n ojoojúmọ́", premF4: "Ìmúlò kíákíá lórí WhatsApp",
         optionalNameLabel: "Orúkọ rẹ (kò pọn dandan)", optionalNamePlaceholder: "Kọ orúkọ rẹ",
-        payPremiumBtn: "San ₦2,500 lórí Flutterwave", sendScreenshotBtn: "Fi Screenshot ránṣẹ́ lórí WhatsApp",
-        howToTitle: "Bí o ṣe lè gba Premium", step1Title: "San ₦2,500", step1Desc: "Tẹ bọ́tìnì Flutterwave láti san owó.",
+        payPremiumBtn: "Pay ₦2,500 by Bank Transfer", sendScreenshotBtn: "Fi Screenshot ránṣẹ́ lórí WhatsApp",
+        howToTitle: "Bí o ṣe lè gba Premium", step1Title: "San ₦2,500", step1Desc: "Transfer Basic ₦1,500 or Premium ₦2,500 to our PalmPay or OPay account.",
         step2Title: "Ya Screenshot", step2Desc: "Ya àwòrán ìjẹ́rìísí ìsanwó rẹ.",
         step3Title: "Fi ránṣẹ́ WhatsApp", step3Desc: "Fi screenshot àti orúkọ rẹ ránṣẹ́ ká lè ṣí i.",
         viralTitle: "Pín MovieVerse", viralDesc: "Pe àwọn ọ̀rẹ́ rẹ wá wo fíìmù Nollywood, Hollywood, Bollywood àti K-Drama.",
@@ -2795,7 +2901,7 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         resultsTitle: "Èsì", itemsLabel: "fíìmù", noResultsTitle: "Kò sí fíìmù", noResultsDesc: "Gbìyànjú orúkọ mìíràn.",
         emptyListTitle: "Àtòjọ rẹ ṣófo", emptyListDesc: "Fipamọ́ fíìmù sí ibí.",
         lockedLabel: "Premium", lockModalTitle: "Fíìmù Premium wà ní títì",
-        lockModalDesc: "San ₦2,500 lórí Flutterwave kí o sì fi screenshot ránṣẹ́ lórí WhatsApp.",
+        lockModalDesc: "Transfer ₦2,500 by bank transfer (PalmPay or OPay) and send your receipt on WhatsApp or email. Manual activation within 24 hours.",
         fullMovieBtn: "Fíìmù Kíkún (YouTube)", trailerTabBtn: "Trailer Gidi",
         searchYtBtn: "Wá Fíìmù Yìí Lórí YouTube", searchTrailerYtBtn: "Wá Trailer Lórí YouTube",
         tapPlayTrailer: "Tẹ láti wo trailer", tapPlayFull: "Tẹ láti wo fíìmù",
@@ -2805,8 +2911,7 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         profileTitle: "Ṣàtúnṣe Àkọọ́lẹ̀", profileSavedLocal: "Ti fipamọ́ sórí fóònù yìí",
         displayNameLabel: "Orúkọ Rẹ", pickAvatarLabel: "Yan Àwòrán Avatar",
         uploadPhotoBtn: "Gbé Fọ́tò sókè", removePhotoBtn: "Yọ fọ́tò", saveProfileBtn: "Fipamọ́",
-        profileSavedToast: "Àkọọ́lẹ̀ ti fipamọ́!", welcomeBack: "Káàbọ̀", guestName: "Àlejò",
-        payPlaceholderToast: "Fi link Flutterwave rẹ gidi sí i."
+        profileSavedToast: "Àkọọ́lẹ̀ ti fipamọ́!", welcomeBack: "Káàbọ̀", guestName: "Àlejò"
       },
       ig: {
         navHome: "Ụlọ", navSearch: "Chọọ", navCategories: "Ụdị", navMyList: "Ndepụta M", navPremium: "Premium",
@@ -2822,8 +2927,8 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         premF1: "Meghee fim Premium niile", premF2: "Fim zuru ezu dị na YouTube n'ụzọ iwu",
         premF3: "Fim ọhụrụ kwa ụbọchị", premF4: "Mmeghe ngwa ngwa na WhatsApp",
         optionalNameLabel: "Aha gị (ọ bụghị iwu)", optionalNamePlaceholder: "Tinye aha gị",
-        payPremiumBtn: "Kwụọ ₦2,500 na Flutterwave", sendScreenshotBtn: "Zipu Screenshot na WhatsApp",
-        howToTitle: "Esi Enweta Premium", step1Title: "Kwụọ ₦2,500", step1Desc: "Pịa bọtịnụ Flutterwave ka ị kwụọ ụgwọ.",
+        payPremiumBtn: "Pay ₦2,500 by Bank Transfer", sendScreenshotBtn: "Zipu Screenshot na WhatsApp",
+        howToTitle: "Esi Enweta Premium", step1Title: "Kwụọ ₦2,500", step1Desc: "Transfer Basic ₦1,500 or Premium ₦2,500 to our PalmPay or OPay account.",
         step2Title: "Sere Screenshot", step2Desc: "Chekwaa foto akaebe ịkwụ ụgwọ gị.",
         step3Title: "Zipu na WhatsApp", step3Desc: "Zipu screenshot na aha gị ka anyị meghee ya.",
         viralTitle: "Kekọrịta MovieVerse", viralDesc: "Kpọọ ndị enyi gị ka ha lee fim Nollywood, Hollywood na K-Drama.",
@@ -2837,7 +2942,7 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         resultsTitle: "Nsonaazụ", itemsLabel: "fim", noResultsTitle: "Ahụghị fim ọ bụla", noResultsDesc: "Nwalee aha ọzọ.",
         emptyListTitle: "Ndepụta gị tọgbọ chakoo", emptyListDesc: "Chekwaa fim ebe a.",
         lockedLabel: "Premium", lockModalTitle: "Emechiri Fim Premium",
-        lockModalDesc: "Kwụọ ₦2,500 na Flutterwave ma zipu screenshot na WhatsApp.",
+        lockModalDesc: "Transfer ₦2,500 by bank transfer (PalmPay or OPay) and send your receipt on WhatsApp or email. Manual activation within 24 hours.",
         fullMovieBtn: "Fim Zuru Ezu (YouTube)", trailerTabBtn: "Trailer Gọọmentị",
         searchYtBtn: "Chọọ Fim A Na YouTube", searchTrailerYtBtn: "Chọọ Trailer Na YouTube",
         tapPlayTrailer: "Pịa ka ị kpọọ trailer", tapPlayFull: "Pịa ka ị kpọọ fim",
@@ -2847,8 +2952,7 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         profileTitle: "Hazie Profaịlụ", profileSavedLocal: "Echekwara na ekwentị a",
         displayNameLabel: "Aha Gị", pickAvatarLabel: "Họrọ Avatar",
         uploadPhotoBtn: "Tinye Foto", removePhotoBtn: "Wepụ Foto", saveProfileBtn: "Chekwaa",
-        profileSavedToast: "Echekwara profaịlụ!", welcomeBack: "Nnọọ", guestName: "Ọbịa",
-        payPlaceholderToast: "Tinye link Flutterwave gị n'ezie."
+        profileSavedToast: "Echekwara profaịlụ!", welcomeBack: "Nnọọ", guestName: "Ọbịa"
       },
       ha: {
         navHome: "Gida", navSearch: "Bincika", navCategories: "Rukuni", navMyList: "Jerina", navPremium: "Premium",
@@ -2864,8 +2968,8 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         premF1: "Buɗe dukkan fina-finan Premium", premF2: "Fina-finai na YouTube idan akwai na doka",
         premF3: "Sabbin fina-finai kullum", premF4: "Kunna Premium da sauri ta WhatsApp",
         optionalNameLabel: "Sunanka (ba dole ba)", optionalNamePlaceholder: "Rubuta sunanka",
-        payPremiumBtn: "Biya ₦2,500 a Flutterwave", sendScreenshotBtn: "Aika Screenshot ta WhatsApp",
-        howToTitle: "Yadda Ake Samun Premium", step1Title: "Biya ₦2,500", step1Desc: "Danna maɓallin Flutterwave don biya.",
+        payPremiumBtn: "Pay ₦2,500 by Bank Transfer", sendScreenshotBtn: "Aika Screenshot ta WhatsApp",
+        howToTitle: "Yadda Ake Samun Premium", step1Title: "Biya ₦2,500", step1Desc: "Transfer Basic ₦1,500 or Premium ₦2,500 to our PalmPay or OPay account.",
         step2Title: "Ɗauki Screenshot", step2Desc: "Adana hoton shaidar biyan kuɗi.",
         step3Title: "Aika a WhatsApp", step3Desc: "Aika screenshot da sunanka don kunnawa.",
         viralTitle: "Raba MovieVerse", viralDesc: "Gayyaci abokanka su kalli Nollywood, Hollywood, Bollywood da K-Drama.",
@@ -2879,7 +2983,7 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         resultsTitle: "Sakamako", itemsLabel: "fina-finai", noResultsTitle: "Ba a sami fim ba", noResultsDesc: "Gwada wani suna.",
         emptyListTitle: "Jerin ka babu komai", emptyListDesc: "Adana fina-finai a nan.",
         lockedLabel: "Premium", lockModalTitle: "An Rufe Fim na Premium",
-        lockModalDesc: "Biya ₦2,500 a Flutterwave sannan ka aika screenshot a WhatsApp.",
+        lockModalDesc: "Transfer ₦2,500 by bank transfer (PalmPay or OPay) and send your receipt on WhatsApp or email. Manual activation within 24 hours.",
         fullMovieBtn: "Cikakken Fim (YouTube)", trailerTabBtn: "Trailer na Asali",
         searchYtBtn: "Nemi Wannan Fim A YouTube", searchTrailerYtBtn: "Nemi Trailer A YouTube",
         tapPlayTrailer: "Danna don kallon trailer", tapPlayFull: "Danna don kallon fim",
@@ -2889,8 +2993,7 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         profileTitle: "Gyara Bayanan Kai", profileSavedLocal: "An adana a wannan waya",
         displayNameLabel: "Sunan Nuni", pickAvatarLabel: "Zaɓi Avatar",
         uploadPhotoBtn: "Ɗora Hoto", removePhotoBtn: "Cire Hoto", saveProfileBtn: "Adana",
-        profileSavedToast: "An adana bayanan ka!", welcomeBack: "Barka da dawowa", guestName: "Baƙo",
-        payPlaceholderToast: "Sanya link ɗin Flutterwave na gaske."
+        profileSavedToast: "An adana bayanan ka!", welcomeBack: "Barka da dawowa", guestName: "Baƙo"
       },
       pcm: {
         navHome: "Home", navSearch: "Search", navCategories: "Category", navMyList: "My List", navPremium: "Premium",
@@ -2906,8 +3009,8 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         premF1: "Open all locked Premium movies & series", premF2: "Full legal YouTube movies where e dey",
         premF3: "Daily hot updates & Top 10 picks", premF4: "Fast WhatsApp activation anytime",
         optionalNameLabel: "Your Name (optional for Premium)", optionalNamePlaceholder: "Write your name",
-        payPremiumBtn: "Pay ₦2,500 on Flutterwave", sendScreenshotBtn: "Send Payment Screenshot on WhatsApp",
-        howToTitle: "How To Get Premium", step1Title: "Pay ₦2,500", step1Desc: "Tap the gold Flutterwave button pay sharp sharp.",
+        payPremiumBtn: "Pay ₦2,500 by Bank Transfer", sendScreenshotBtn: "Send Receipt on WhatsApp",
+        howToTitle: "How To Get Premium", step1Title: "Pay ₦2,500", step1Desc: "Transfer Basic ₦1,500 or Premium ₦2,500 to our PalmPay or OPay account.",
         step2Title: "Snap Screenshot", step2Desc: "Screenshot your payment receipt after you finish.",
         step3Title: "Send for WhatsApp", step3Desc: "Send the screenshot with your name so we activate you sharp.",
         viralTitle: "Share MovieVerse Give Friends", viralDesc: "Make your guys catch Nollywood, Hollywood, Bollywood, K-Drama & Series even on 3G.",
@@ -2921,7 +3024,7 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         resultsTitle: "Results", itemsLabel: "movies", noResultsTitle: "We no find that movie", noResultsDesc: "Try another name or clear filter.",
         emptyListTitle: "Your list empty", emptyListDesc: "Tap My List on any movie to save am here.",
         lockedLabel: "Premium", lockModalTitle: "Premium Movie Lock",
-        lockModalDesc: "Pay ₦2,500 for Flutterwave then send your payment screenshot on WhatsApp to open am.",
+        lockModalDesc: "Transfer ₦2,500 by bank transfer (PalmPay or OPay) and send your receipt on WhatsApp or email. Manual activation within 24 hours.",
         fullMovieBtn: "Watch Full Movie (YouTube)", trailerTabBtn: "Official Trailer",
         searchYtBtn: "Search This Movie On YouTube", searchTrailerYtBtn: "Search Trailer On YouTube",
         tapPlayTrailer: "Tap play trailer (low data)", tapPlayFull: "Tap play full movie (low data)",
@@ -2931,8 +3034,7 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
         profileTitle: "Style Your Profile", profileSavedLocal: "Saved for this phone",
         displayNameLabel: "Display Name", pickAvatarLabel: "Pick Avatar",
         uploadPhotoBtn: "Upload Photo", removePhotoBtn: "Remove Photo", saveProfileBtn: "Save Profile",
-        profileSavedToast: "Profile don save!", welcomeBack: "How far", guestName: "Guest",
-        payPlaceholderToast: "Put your real Flutterwave link inside [PASTE YOUR FLUTTERWAVE LINK HERE]."
+        profileSavedToast: "Profile don save!", welcomeBack: "How far", guestName: "Guest"
       }
     };
 
@@ -3822,8 +3924,8 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
             <h4>${esc(t("lockModalTitle"))}</h4>
             <p>${esc(t("lockModalDesc"))}</p>
             <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
-              <a href="${esc(FLUTTERWAVE_LINK)}" class="btn btn-gold modal-pay-link" target="_blank" rel="noopener noreferrer">Pay Now With Flutterwave</a>
-              <button type="button" class="btn btn-wa" id="modalWaActivateBtn">${esc(t("sendScreenshotBtn"))}</button>
+              <button type="button" class="btn btn-gold modal-pay-bank-btn">Pay ₦2,500 by Bank Transfer</button>
+              <button type="button" class="btn btn-wa" id="modalWaActivateBtn">Send Receipt on WhatsApp</button>
             </div>
           </div>` : "";
 
@@ -3985,10 +4087,13 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
           renderComments();
         });
 
-        const modalPay = body.querySelector(".modal-pay-link");
-        if (modalPay) modalPay.addEventListener("click", handleFlutterwaveClick);
+        const modalPayBank = body.querySelector(".modal-pay-bank-btn");
+        if (modalPayBank) modalPayBank.addEventListener("click", () => {
+          closeMovieModal();
+          openPremiumPopup("Premium");
+        });
         const modalWa = document.getElementById("modalWaActivateBtn");
-        if (modalWa) modalWa.addEventListener("click", triggerWhatsAppActivation);
+        if (modalWa) modalWa.addEventListener("click", () => triggerWhatsAppActivation("Premium"));
       };
 
       renderDetail(movie, movie.ytFullId ? "full" : "trailer");
@@ -4005,19 +4110,29 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
     };
 
     /* =====================================================================
-       PAYMENT / WHATSAPP HELPERS
+       MANUAL BANK TRANSFER / WHATSAPP HELPERS
     ===================================================================== */
-    const handleFlutterwaveClick = (e) => {
-      if (isPlaceholderUrl(FLUTTERWAVE_LINK)) {
-        e.preventDefault();
-        showToast(t("payPlaceholderToast"));
-      }
+    const PLAN_DETAILS = {
+      Basic: { name: "Basic", label: "Basic Plan", price: "₦1,500", period: "per month" },
+      Premium: { name: "Premium", label: "Premium Plan", price: "₦2,500", period: "per month" }
+    };
+    let selectedPlan = "Premium";
+
+    const getReceiptWaMessage = (planName) => {
+      const plan = PLAN_DETAILS[planName] || PLAN_DETAILS.Premium;
+      return `Hello, I just paid for MovieVerse. My plan is: ${plan.name}. My email is: `;
     };
 
-    const triggerWhatsAppActivation = () => {
-      const name = (document.getElementById("premiumNameInput").value || profile.name || "").trim();
-      const namePart = name ? ` My name is ${name}.` : "";
-      openWhatsApp(`Hello MovieVerse! I have just paid ₦2,500 for Premium.${namePart} Here is my payment screenshot to activate Premium.`);
+    const getReceiptEmailHref = (planName) => {
+      const plan = PLAN_DETAILS[planName] || PLAN_DETAILS.Premium;
+      const subject = "MovieVerse Plan Payment";
+      const body = `Hello, I just paid for MovieVerse. My plan is: ${plan.name} (${plan.price} ${plan.period}). My email is: `;
+      return `mailto:chikele2010@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    };
+
+    const triggerWhatsAppActivation = (planOverride) => {
+      const planName = typeof planOverride === "string" && PLAN_DETAILS[planOverride] ? planOverride : selectedPlan;
+      openWhatsApp(getReceiptWaMessage(planName));
     };
 
     /* =====================================================================
@@ -4283,8 +4398,18 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
       showToast(isTempPremiumUnlocked() ? "Premium active (7 Days Free unlocked)!" : `Account refreshed (${userId}). Contact support on WhatsApp if already paid.`);
     });
 
-    // Premium Popup Modal
-    const openPremiumPopup = () => {
+    // Manual Bank Transfer Payment Modal
+    const updatePaymentModalPlan = (planName) => {
+      selectedPlan = PLAN_DETAILS[planName] ? planName : "Premium";
+      const plan = PLAN_DETAILS[selectedPlan];
+      document.getElementById("premiumPopupTitle").textContent = `${plan.label} — ${plan.price} / month`;
+      document.getElementById("selectedPlanSummary").innerHTML = `Selected Plan: <strong>${plan.label} — ${plan.price} ${plan.period}</strong>`;
+      document.getElementById("switchBasicBtn").classList.toggle("active", selectedPlan === "Basic");
+      document.getElementById("switchPremiumBtn").classList.toggle("active", selectedPlan === "Premium");
+      document.getElementById("popupEmailBtn").setAttribute("href", getReceiptEmailHref(selectedPlan));
+    };
+    const openPremiumPopup = (planName) => {
+      updatePaymentModalPlan(typeof planName === "string" ? planName : "Premium");
       document.getElementById("premiumPopupModal").classList.add("open");
       document.body.style.overflow = "hidden";
     };
@@ -4292,18 +4417,30 @@ const FLUTTERWAVE_LINK = "[PASTE YOUR FLUTTERWAVE LINK HERE]";
       document.getElementById("premiumPopupModal").classList.remove("open");
       document.body.style.overflow = "";
     };
-    document.getElementById("bigGoPremiumBtn").addEventListener("click", openPremiumPopup);
-    document.getElementById("weekendBanner").addEventListener("click", openPremiumPopup);
+    const copyAccountNumber = async (num, btn, originalLabel) => {
+      await copyText(num);
+      btn.textContent = "Copied!";
+      showToast("Copied!");
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(() => { btn.textContent = originalLabel; }, 2000);
+    };
+    document.getElementById("bigGoPremiumBtn").addEventListener("click", () => openPremiumPopup("Premium"));
+    document.getElementById("weekendBanner").addEventListener("click", () => openPremiumPopup("Premium"));
     document.getElementById("weekendBanner").addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPremiumPopup(); }
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPremiumPopup("Premium"); }
     });
-    document.querySelectorAll(".open-premium-popup").forEach((b) => b.addEventListener("click", openPremiumPopup));
+    document.querySelectorAll(".open-premium-popup").forEach((b) => {
+      b.addEventListener("click", () => openPremiumPopup(b.dataset.plan || "Premium"));
+    });
+    document.getElementById("switchBasicBtn").addEventListener("click", () => updatePaymentModalPlan("Basic"));
+    document.getElementById("switchPremiumBtn").addEventListener("click", () => updatePaymentModalPlan("Premium"));
+    document.getElementById("copyPalmPayBtn").addEventListener("click", (e) => copyAccountNumber("8104901545", e.currentTarget, "Copy PalmPay Number"));
+    document.getElementById("copyOPayBtn").addEventListener("click", (e) => copyAccountNumber("7025140356", e.currentTarget, "Copy OPay Number"));
     document.getElementById("closePremiumPopup").addEventListener("click", closePremiumPopup);
     document.getElementById("premiumPopupModal").addEventListener("click", (e) => {
       if (e.target.id === "premiumPopupModal") closePremiumPopup();
     });
-    document.getElementById("popupFlutterwaveBtn").addEventListener("click", handleFlutterwaveClick);
-    document.getElementById("popupWaBtn").addEventListener("click", triggerWhatsAppActivation);
+    document.getElementById("popupWaBtn").addEventListener("click", () => triggerWhatsAppActivation(selectedPlan));
 
     // Free Weekend live countdown timer (counts down to end of current 48h window)
     const timerEl = document.getElementById("weekendTimer");
